@@ -1,0 +1,298 @@
+{
+ "B_tokenizace": {
+  "souhrn": {
+   "n": 28,
+   "R2_tokeny": 0.9490993538387326,
+   "R2_slova": 0.4241828976948288,
+   "medián_odhad_ku_tokenum_po_druzich": {
+    "bezne": 0.9680406048851506,
+    "vzacne": 0.9046260665226237,
+    "cisla": 0.7505682616720855
+   },
+   "medián_odhad_ku_slovum_po_druzich": {
+    "bezne": 0.9694166666666666,
+    "vzacne": 2.9333333333333336,
+    "cisla": 5.1625
+   }
+  },
+  "polozky": [
+   {
+    "druh": "bezne",
+    "slov": 150,
+    "tokenu": 152,
+    "odhad": 210
+   },
+   {
+    "druh": "bezne",
+    "slov": 150,
+    "tokenu": 151,
+    "odhad": 210
+   },
+   {
+    "druh": "bezne",
+    "slov": 300,
+    "tokenu": 302,
+    "odhad": 350
+   },
+   {
+    "druh": "bezne",
+    "slov": 300,
+    "tokenu": 301,
+    "odhad": 329
+   },
+   {
+    "druh": "bezne",
+    "slov": 500,
+    "tokenu": 501,
+    "odhad": 469
+   },
+   {
+    "druh": "bezne",
+    "slov": 500,
+    "tokenu": 501,
+    "odhad": 489
+   },
+   {
+    "druh": "bezne",
+    "slov": 800,
+    "tokenu": 801,
+    "odhad": 599
+   },
+   {
+    "druh": "bezne",
+    "slov": 800,
+    "tokenu": 803,
+    "odhad": 739
+   },
+   {
+    "druh": "bezne",
+    "slov": 1200,
+    "tokenu": 1201,
+    "odhad": 1153
+   },
+   {
+    "druh": "bezne",
+    "slov": 1200,
+    "tokenu": 1202,
+    "odhad": 1093
+   },
+   {
+    "druh": "vzacne",
+    "slov": 60,
+    "tokenu": 195,
+    "odhad": 210
+   },
+   {
+    "druh": "vzacne",
+    "slov": 60,
+    "tokenu": 197,
+    "odhad": 210
+   },
+   {
+    "druh": "vzacne",
+    "slov": 120,
+    "tokenu": 389,
+    "odhad": 350
+   },
+   {
+    "druh": "vzacne",
+    "slov": 120,
+    "tokenu": 384,
+    "odhad": 289
+   },
+   {
+    "druh": "vzacne",
+    "slov": 200,
+    "tokenu": 647,
+    "odhad": 590
+   },
+   {
+    "druh": "vzacne",
+    "slov": 200,
+    "tokenu": 652,
+    "odhad": 593
+   },
+   {
+    "druh": "vzacne",
+    "slov": 320,
+    "tokenu": 1042,
+    "odhad": 1150
+   },
+   {
+    "druh": "vzacne",
+    "slov": 320,
+    "tokenu": 1047,
+    "odhad": 899
+   },
+   {
+    "druh": "vzacne",
+    "slov": 450,
+    "tokenu": 1463,
+    "odhad": 1199
+   },
+   {
+    "druh": "vzacne",
+    "slov": 450,
+    "tokenu": 1457,
+    "odhad": 1199
+   },
+   {
+    "druh": "cisla",
+    "slov": 40,
+    "tokenu": 274,
+    "odhad": 310
+   },
+   {
+    "druh": "cisla",
+    "slov": 40,
+    "tokenu": 275,
+    "odhad": 333
+   },
+   {
+    "druh": "cisla",
+    "slov": 80,
+    "tokenu": 547,
+    "odhad": 430
+   },
+   {
+    "druh": "cisla",
+    "slov": 80,
+    "tokenu": 553,
+    "odhad": 433
+   },
+   {
+    "druh": "cisla",
+    "slov": 140,
+    "tokenu": 965,
+    "odhad": 690
+   },
+   {
+    "druh": "cisla",
+    "slov": 140,
+    "tokenu": 965,
+    "odhad": 693
+   },
+   {
+    "druh": "cisla",
+    "slov": 220,
+    "tokenu": 1513,
+    "odhad": 1012
+   },
+   {
+    "druh": "cisla",
+    "slov": 220,
+    "tokenu": 1514,
+    "odhad": 1023
+   }
+  ]
+ },
+ "A_posun_textu": {
+  "souhrn": {
+   "n": 20,
+   "medián_rozdil": 729.5,
+   "poznamka": "nulový rozdíl u RoPE není důkaz počítání textu"
+  },
+  "polozky": [
+   {
+    "pravda": 606,
+    "normal": 690,
+    "posun_500": 1659
+   },
+   {
+    "pravda": 349,
+    "normal": 353,
+    "posun_500": 1139
+   },
+   {
+    "pravda": 197,
+    "normal": 180,
+    "posun_500": 999
+   },
+   {
+    "pravda": 590,
+    "normal": 629,
+    "posun_500": 1023
+   },
+   {
+    "pravda": 214,
+    "normal": 200,
+    "posun_500": 999
+   },
+   {
+    "pravda": 201,
+    "normal": 211,
+    "posun_500": 1022
+   },
+   {
+    "pravda": 326,
+    "normal": 333,
+    "posun_500": 1029
+   },
+   {
+    "pravda": 227,
+    "normal": 230,
+    "posun_500": 993
+   },
+   {
+    "pravda": 330,
+    "normal": 320,
+    "posun_500": 993
+   },
+   {
+    "pravda": 153,
+    "normal": 150,
+    "posun_500": 1039
+   },
+   {
+    "pravda": 240,
+    "normal": 220,
+    "posun_500": 793
+   },
+   {
+    "pravda": 293,
+    "normal": 260,
+    "posun_500": 1032
+   },
+   {
+    "pravda": 1003,
+    "normal": 899,
+    "posun_500": 1150
+   },
+   {
+    "pravda": 219,
+    "normal": 183,
+    "posun_500": 695
+   },
+   {
+    "pravda": 578,
+    "normal": 493,
+    "posun_500": 599
+   },
+   {
+    "pravda": 877,
+    "normal": 1032,
+    "posun_500": 1291
+   },
+   {
+    "pravda": 173,
+    "normal": 160,
+    "posun_500": 793
+   },
+   {
+    "pravda": 269,
+    "normal": 260,
+    "posun_500": 1023
+   },
+   {
+    "pravda": 983,
+    "normal": 959,
+    "posun_500": 1199
+   },
+   {
+    "pravda": 206,
+    "normal": 201,
+    "posun_500": 999
+   }
+  ]
+ }
+}

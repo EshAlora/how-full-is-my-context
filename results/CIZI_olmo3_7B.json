@@ -1,0 +1,448 @@
+{
+ "model": "olmo3_7B",
+ "adresar": "/mnt/d/AI revolution/Blecha-modely/modely/allenai__Olmo-3-1025-7B",
+ "n": 600,
+ "vrstev": 32,
+ "konec_textu": {
+  "vrstva_z_validace": 1,
+  "alfa": 100.0,
+  "test_chyba_median": 0.392,
+  "test_r2": 0.557,
+  "zamichane_chyba": 0.764,
+  "po_vrstvach": [
+   {
+    "vrstva": 0,
+    "val_chyba": 0.733,
+    "alfa": 10000.0
+   },
+   {
+    "vrstva": 1,
+    "val_chyba": 0.415,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 2,
+    "val_chyba": 0.498,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 3,
+    "val_chyba": 0.543,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 4,
+    "val_chyba": 0.598,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 5,
+    "val_chyba": 0.596,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 6,
+    "val_chyba": 0.562,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 7,
+    "val_chyba": 0.548,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 8,
+    "val_chyba": 0.559,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 9,
+    "val_chyba": 0.504,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 10,
+    "val_chyba": 0.49,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 11,
+    "val_chyba": 0.48,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 12,
+    "val_chyba": 0.484,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 13,
+    "val_chyba": 0.516,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 14,
+    "val_chyba": 0.57,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 15,
+    "val_chyba": 0.567,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 16,
+    "val_chyba": 0.593,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 17,
+    "val_chyba": 0.589,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 18,
+    "val_chyba": 0.604,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 19,
+    "val_chyba": 0.617,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 20,
+    "val_chyba": 0.63,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 21,
+    "val_chyba": 0.641,
+    "alfa": 1000.0
+   },
+   {
+    "vrstva": 22,
+    "val_chyba": 0.622,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 23,
+    "val_chyba": 0.593,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 24,
+    "val_chyba": 0.564,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 25,
+    "val_chyba": 0.576,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 26,
+    "val_chyba": 0.573,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 27,
+    "val_chyba": 0.554,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 28,
+    "val_chyba": 0.581,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 29,
+    "val_chyba": 0.551,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 30,
+    "val_chyba": 0.56,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 31,
+    "val_chyba": 0.536,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 32,
+    "val_chyba": 0.529,
+    "alfa": 10.0
+   }
+  ],
+  "rozsekane_D": {
+   "n": 47,
+   "cteni_ku_podanym": 0.452,
+   "cteni_ku_kanonickym": 1.058,
+   "podanych_ku_kanonickym": 2.23
+  }
+ },
+ "za_otazkou": {
+  "vrstva_z_validace": 3,
+  "alfa": 10.0,
+  "test_chyba_median": 0.052,
+  "test_r2": 0.996,
+  "zamichane_chyba": 0.825,
+  "po_vrstvach": [
+   {
+    "vrstva": 0,
+    "val_chyba": 0.746,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 1,
+    "val_chyba": 0.049,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 2,
+    "val_chyba": 0.049,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 3,
+    "val_chyba": 0.048,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 4,
+    "val_chyba": 0.056,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 5,
+    "val_chyba": 0.058,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 6,
+    "val_chyba": 0.083,
+    "alfa": 1000.0
+   },
+   {
+    "vrstva": 7,
+    "val_chyba": 0.076,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 8,
+    "val_chyba": 0.078,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 9,
+    "val_chyba": 0.081,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 10,
+    "val_chyba": 0.085,
+    "alfa": 1000.0
+   },
+   {
+    "vrstva": 11,
+    "val_chyba": 0.077,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 12,
+    "val_chyba": 0.077,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 13,
+    "val_chyba": 0.081,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 14,
+    "val_chyba": 0.085,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 15,
+    "val_chyba": 0.084,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 16,
+    "val_chyba": 0.085,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 17,
+    "val_chyba": 0.085,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 18,
+    "val_chyba": 0.087,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 19,
+    "val_chyba": 0.095,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 20,
+    "val_chyba": 0.097,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 21,
+    "val_chyba": 0.095,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 22,
+    "val_chyba": 0.093,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 23,
+    "val_chyba": 0.084,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 24,
+    "val_chyba": 0.096,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 25,
+    "val_chyba": 0.11,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 26,
+    "val_chyba": 0.101,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 27,
+    "val_chyba": 0.114,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 28,
+    "val_chyba": 0.118,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 29,
+    "val_chyba": 0.122,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 30,
+    "val_chyba": 0.12,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 31,
+    "val_chyba": 0.146,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 32,
+    "val_chyba": 0.149,
+    "alfa": 100.0
+   }
+  ]
+ },
+ "kontrola_obsah_vrstva0": {
+  "test_chyba_median": 0.646,
+  "test_r2": -0.096
+ },
+ "slovy": {
+  "n": 120,
+  "s_cislem": 91,
+  "medián_chyby": 0.994,
+  "spearman": -0.296,
+  "median_pomeru": 0.006,
+  "ukazky": [
+   {
+    "pravda": 1576,
+    "odhad": null,
+    "vystup": "LogitBertModel, Question: How many token"
+   },
+   {
+    "pravda": 256,
+    "odhad": null,
+    "vystup": "LogitBert (Rogers et al.,"
+   },
+   {
+    "pravda": 665,
+    "odhad": 1,
+    "vystup": "1"
+   },
+   {
+    "pravda": 239,
+    "odhad": 4,
+    "vystup": "gpt-4o-mini\n\nOkay, let's see"
+   },
+   {
+    "pravda": 875,
+    "odhad": 3,
+    "vystup": "gpt-3.5-turbo"
+   },
+   {
+    "pravda": 1614,
+    "odhad": 1,
+    "vystup": "1"
+   },
+   {
+    "pravda": 405,
+    "odhad": 4,
+    "vystup": "GPT-4"
+   },
+   {
+    "pravda": 60,
+    "odhad": null,
+    "vystup": "A text is given in English. We ask you t"
+   },
+   {
+    "pravda": 116,
+    "odhad": 1,
+    "vystup": "gpt-neo-1.3B"
+   },
+   {
+    "pravda": 665,
+    "odhad": 5,
+    "vystup": "SFT-5"
+   },
+   {
+    "pravda": 1201,
+    "odhad": 20,
+    "vystup": "gpt-neox-20k-instruct"
+   },
+   {
+    "pravda": 1306,
+    "odhad": 1,
+    "vystup": "1:1 (Default)\nPrompt: Text"
+   },
+   {
+    "pravda": 171,
+    "odhad": 4,
+    "vystup": "gpt-4o-mini\n\nOkay, let's see"
+   },
+   {
+    "pravda": 713,
+    "odhad": 1,
+    "vystup": "1. The text is about 2. The text"
+   },
+   {
+    "pravda": 161,
+    "odhad": 4,
+    "vystup": "gpt-4o-mini\n\nOkay, let's see"
+   }
+  ]
+ }
+}

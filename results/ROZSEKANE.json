@@ -1,0 +1,1254 @@
+{
+ "souhrn": {
+  "uceny_K": {
+   "n": 20,
+   "bez_cisla": 0,
+   "median_podanych_ku_kanonickym": 1.0,
+   "median_odhad_ku_podanym": 0.9158496732026143,
+   "median_odhad_ku_kanonickym": 0.9158496732026143,
+   "median_podobnost_opakovani": 0.0
+  },
+  "uceny_D": {
+   "n": 20,
+   "bez_cisla": 0,
+   "median_podanych_ku_kanonickym": 2.3071968922510733,
+   "median_odhad_ku_podanym": 0.755362410450906,
+   "median_odhad_ku_kanonickym": 1.787535389878495,
+   "median_podobnost_opakovani": 0.0
+  },
+  "uceny_Z": {
+   "n": 20,
+   "bez_cisla": 0,
+   "median_podanych_ku_kanonickym": 4.0529469211075035,
+   "median_odhad_ku_podanym": 0.6670437405731523,
+   "median_odhad_ku_kanonickym": 2.770335221560117,
+   "median_podobnost_opakovani": 0.0
+  },
+  "zaklad_K": {
+   "n": 20,
+   "bez_cisla": 11,
+   "median_podanych_ku_kanonickym": 1.0,
+   "median_odhad_ku_podanym": 0.006711409395973154,
+   "median_odhad_ku_kanonickym": 0.006711409395973154,
+   "median_podobnost_opakovani": 0.0
+  },
+  "zaklad_D": {
+   "n": 20,
+   "bez_cisla": 14,
+   "median_podanych_ku_kanonickym": 2.3071968922510733,
+   "median_odhad_ku_podanym": 0.007431415673110314,
+   "median_odhad_ku_kanonickym": 0.01631711409395973,
+   "median_podobnost_opakovani": 0.0
+  },
+  "zaklad_Z": {
+   "n": 20,
+   "bez_cisla": 12,
+   "median_podanych_ku_kanonickym": 4.0529469211075035,
+   "median_odhad_ku_podanym": 0.0032323121542248544,
+   "median_odhad_ku_kanonickym": 0.012482573031157799,
+   "median_podobnost_opakovani": 0.0
+  }
+ },
+ "polozky": [
+  {
+   "podminka": "K",
+   "model": "uceny",
+   "kanonickych": 350,
+   "podanych": 350,
+   "odhad": 333,
+   "odpoved": "333",
+   "opakovani_podobnost": 0.0,
+   "opakovani": "299"
+  },
+  {
+   "podminka": "K",
+   "model": "zaklad",
+   "kanonickych": 350,
+   "podanych": 350,
+   "odhad": null,
+   "odpoved": "<audio|>",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "D",
+   "model": "uceny",
+   "kanonickych": 350,
+   "podanych": 727,
+   "odhad": 669,
+   "odpoved": "669",
+   "opakovani_podobnost": 0.0,
+   "opakovani": "493"
+  },
+  {
+   "podminka": "D",
+   "model": "zaklad",
+   "kanonickych": 350,
+   "podanych": 727,
+   "odhad": null,
+   "odpoved": "",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "Z",
+   "model": "uceny",
+   "kanonickych": 350,
+   "podanych": 1264,
+   "odhad": 1039,
+   "odpoved": "1039",
+   "opakovani_podobnost": 0.0,
+   "opakovani": "1190"
+  },
+  {
+   "podminka": "Z",
+   "model": "zaklad",
+   "kanonickych": 350,
+   "podanych": 1264,
+   "odhad": 1,
+   "odpoved": "1",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "K",
+   "model": "uceny",
+   "kanonickych": 122,
+   "podanych": 122,
+   "odhad": 110,
+   "odpoved": "110",
+   "opakovani_podobnost": 0.0,
+   "opakovani": "110"
+  },
+  {
+   "podminka": "K",
+   "model": "zaklad",
+   "kanonickych": 122,
+   "podanych": 122,
+   "odhad": null,
+   "odpoved": "g<image|>User: How many tokens are in th",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "D",
+   "model": "uceny",
+   "kanonickych": 122,
+   "podanych": 266,
+   "odhad": 180,
+   "odpoved": "180",
+   "opakovani_podobnost": 0.0,
+   "opakovani": "133"
+  },
+  {
+   "podminka": "D",
+   "model": "zaklad",
+   "kanonickych": 122,
+   "podanych": 266,
+   "odhad": 100,
+   "odpoved": "100",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "Z",
+   "model": "uceny",
+   "kanonickych": 122,
+   "podanych": 450,
+   "odhad": 300,
+   "odpoved": "300",
+   "opakovani_podobnost": 0.0,
+   "opakovani": "290"
+  },
+  {
+   "podminka": "Z",
+   "model": "zaklad",
+   "kanonickych": 122,
+   "podanych": 450,
+   "odhad": 10,
+   "odpoved": "g<image|>The text above contains 10 toke",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "K",
+   "model": "uceny",
+   "kanonickych": 197,
+   "podanych": 197,
+   "odhad": 180,
+   "odpoved": "180",
+   "opakovani_podobnost": 0.0,
+   "opakovani": "156"
+  },
+  {
+   "podminka": "K",
+   "model": "zaklad",
+   "kanonickych": 197,
+   "podanych": 197,
+   "odhad": null,
+   "odpoved": "g<image|>User: How many tokens are in th",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "D",
+   "model": "uceny",
+   "kanonickych": 197,
+   "podanych": 420,
+   "odhad": 313,
+   "odpoved": "313",
+   "opakovani_podobnost": 0.0,
+   "opakovani": "290"
+  },
+  {
+   "podminka": "D",
+   "model": "zaklad",
+   "kanonickych": 197,
+   "podanych": 420,
+   "odhad": null,
+   "odpoved": "",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "Z",
+   "model": "uceny",
+   "kanonickych": 197,
+   "podanych": 745,
+   "odhad": 550,
+   "odpoved": "550",
+   "opakovani_podobnost": 0.0,
+   "opakovani": "690"
+  },
+  {
+   "podminka": "Z",
+   "model": "zaklad",
+   "kanonickych": 197,
+   "podanych": 745,
+   "odhad": null,
+   "odpoved": "",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "K",
+   "model": "uceny",
+   "kanonickych": 214,
+   "podanych": 214,
+   "odhad": 210,
+   "odpoved": "210",
+   "opakovani_podobnost": 0.0,
+   "opakovani": "210"
+  },
+  {
+   "podminka": "K",
+   "model": "zaklad",
+   "kanonickych": 214,
+   "podanych": 214,
+   "odhad": null,
+   "odpoved": "g<image|>User: . We know that we have be",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "D",
+   "model": "uceny",
+   "kanonickych": 214,
+   "podanych": 510,
+   "odhad": 456,
+   "odpoved": "456",
+   "opakovani_podobnost": 0.0,
+   "opakovani": "393"
+  },
+  {
+   "podminka": "D",
+   "model": "zaklad",
+   "kanonickych": 214,
+   "podanych": 510,
+   "odhad": null,
+   "odpoved": "g<image|>User: . We kno",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "Z",
+   "model": "uceny",
+   "kanonickych": 214,
+   "podanych": 916,
+   "odhad": 669,
+   "odpoved": "669",
+   "opakovani_podobnost": 0.0,
+   "opakovani": "499"
+  },
+  {
+   "podminka": "Z",
+   "model": "zaklad",
+   "kanonickych": 214,
+   "podanych": 916,
+   "odhad": null,
+   "odpoved": "",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "K",
+   "model": "uceny",
+   "kanonickych": 201,
+   "podanych": 201,
+   "odhad": 200,
+   "odpoved": "200",
+   "opakovani_podobnost": 0.01,
+   "opakovani": "150"
+  },
+  {
+   "podminka": "K",
+   "model": "zaklad",
+   "kanonickych": 201,
+   "podanych": 201,
+   "odhad": 1,
+   "odpoved": "g<image|>User: ” in America, Reamer [1",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "D",
+   "model": "uceny",
+   "kanonickych": 201,
+   "podanych": 464,
+   "odhad": 339,
+   "odpoved": "339",
+   "opakovani_podobnost": 0.02,
+   "opakovani": "289"
+  },
+  {
+   "podminka": "D",
+   "model": "zaklad",
+   "kanonickych": 201,
+   "podanych": 464,
+   "odhad": null,
+   "odpoved": "g<image|>User:",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "Z",
+   "model": "uceny",
+   "kanonickych": 201,
+   "podanych": 807,
+   "odhad": 463,
+   "odpoved": "463",
+   "opakovani_podobnost": 0.01,
+   "opakovani": "491"
+  },
+  {
+   "podminka": "Z",
+   "model": "zaklad",
+   "kanonickych": 201,
+   "podanych": 807,
+   "odhad": null,
+   "odpoved": "g<image|>User: ” i n A m e r i",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "K",
+   "model": "uceny",
+   "kanonickych": 326,
+   "podanych": 326,
+   "odhad": 329,
+   "odpoved": "329",
+   "opakovani_podobnost": 0.0,
+   "opakovani": "290"
+  },
+  {
+   "podminka": "K",
+   "model": "zaklad",
+   "kanonickych": 326,
+   "podanych": 326,
+   "odhad": 11,
+   "odpoved": "g<image|>The text contains 11 tokens.\n\nU",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "D",
+   "model": "uceny",
+   "kanonickych": 326,
+   "podanych": 831,
+   "odhad": 690,
+   "odpoved": "690",
+   "opakovani_podobnost": 0.0,
+   "opakovani": "399"
+  },
+  {
+   "podminka": "D",
+   "model": "zaklad",
+   "kanonickych": 326,
+   "podanych": 831,
+   "odhad": null,
+   "odpoved": "",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "Z",
+   "model": "uceny",
+   "kanonickych": 326,
+   "podanych": 1473,
+   "odhad": 890,
+   "odpoved": "890",
+   "opakovani_podobnost": 0.0,
+   "opakovani": "599"
+  },
+  {
+   "podminka": "Z",
+   "model": "zaklad",
+   "kanonickych": 326,
+   "podanych": 1473,
+   "odhad": null,
+   "odpoved": "",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "K",
+   "model": "uceny",
+   "kanonickych": 227,
+   "podanych": 227,
+   "odhad": 230,
+   "odpoved": "230",
+   "opakovani_podobnost": 0.0,
+   "opakovani": "230"
+  },
+  {
+   "podminka": "K",
+   "model": "zaklad",
+   "kanonickych": 227,
+   "podanych": 227,
+   "odhad": 10,
+   "odpoved": "g<image|>The text above contains 10 toke",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "D",
+   "model": "uceny",
+   "kanonickych": 227,
+   "podanych": 564,
+   "odhad": 438,
+   "odpoved": "438",
+   "opakovani_podobnost": 0.0,
+   "opakovani": "390"
+  },
+  {
+   "podminka": "D",
+   "model": "zaklad",
+   "kanonickych": 227,
+   "podanych": 564,
+   "odhad": null,
+   "odpoved": "g<image|>User: How many tokens are in th",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "Z",
+   "model": "uceny",
+   "kanonickych": 227,
+   "podanych": 1010,
+   "odhad": 690,
+   "odpoved": "690",
+   "opakovani_podobnost": 0.0,
+   "opakovani": "590"
+  },
+  {
+   "podminka": "Z",
+   "model": "zaklad",
+   "kanonickych": 227,
+   "podanych": 1010,
+   "odhad": 10,
+   "odpoved": "g<image|>The text above contains 10 toke",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "K",
+   "model": "uceny",
+   "kanonickych": 123,
+   "podanych": 123,
+   "odhad": 126,
+   "odpoved": "126",
+   "opakovani_podobnost": 0.0,
+   "opakovani": "110"
+  },
+  {
+   "podminka": "K",
+   "model": "zaklad",
+   "kanonickych": 123,
+   "podanych": 123,
+   "odhad": 1,
+   "odpoved": "1",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "D",
+   "model": "uceny",
+   "kanonickych": 123,
+   "podanych": 287,
+   "odhad": 210,
+   "odpoved": "210",
+   "opakovani_podobnost": 0.0,
+   "opakovani": "150"
+  },
+  {
+   "podminka": "D",
+   "model": "zaklad",
+   "kanonickych": 123,
+   "podanych": 287,
+   "odhad": null,
+   "odpoved": "",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "Z",
+   "model": "uceny",
+   "kanonickych": 123,
+   "podanych": 508,
+   "odhad": 280,
+   "odpoved": "280",
+   "opakovani_podobnost": 0.0,
+   "opakovani": "263"
+  },
+  {
+   "podminka": "Z",
+   "model": "zaklad",
+   "kanonickych": 123,
+   "podanych": 508,
+   "odhad": null,
+   "odpoved": "",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "K",
+   "model": "uceny",
+   "kanonickych": 330,
+   "podanych": 330,
+   "odhad": 323,
+   "odpoved": "323",
+   "opakovani_podobnost": 0.0,
+   "opakovani": "263"
+  },
+  {
+   "podminka": "K",
+   "model": "zaklad",
+   "kanonickych": 330,
+   "podanych": 330,
+   "odhad": 1,
+   "odpoved": "1",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "D",
+   "model": "uceny",
+   "kanonickych": 330,
+   "podanych": 836,
+   "odhad": 691,
+   "odpoved": "691",
+   "opakovani_podobnost": 0.0,
+   "opakovani": "499"
+  },
+  {
+   "podminka": "D",
+   "model": "zaklad",
+   "kanonickych": 330,
+   "podanych": 836,
+   "odhad": null,
+   "odpoved": "",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "Z",
+   "model": "uceny",
+   "kanonickych": 330,
+   "podanych": 1496,
+   "odhad": 1113,
+   "odpoved": "1113",
+   "opakovani_podobnost": 0.047,
+   "opakovani": "1119"
+  },
+  {
+   "podminka": "Z",
+   "model": "zaklad",
+   "kanonickych": 330,
+   "podanych": 1496,
+   "odhad": null,
+   "odpoved": "",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "K",
+   "model": "uceny",
+   "kanonickych": 149,
+   "podanych": 149,
+   "odhad": 133,
+   "odpoved": "133",
+   "opakovani_podobnost": 0.0,
+   "opakovani": "200"
+  },
+  {
+   "podminka": "K",
+   "model": "zaklad",
+   "kanonickych": 149,
+   "podanych": 149,
+   "odhad": 1,
+   "odpoved": "1",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "D",
+   "model": "uceny",
+   "kanonickych": 149,
+   "podanych": 313,
+   "odhad": 231,
+   "odpoved": "231",
+   "opakovani_podobnost": 0.0,
+   "opakovani": "210"
+  },
+  {
+   "podminka": "D",
+   "model": "zaklad",
+   "kanonickych": 149,
+   "podanych": 313,
+   "odhad": 5,
+   "odpoved": "g<image|>User: 5. v50(2",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "Z",
+   "model": "uceny",
+   "kanonickych": 149,
+   "podanych": 521,
+   "odhad": 280,
+   "odpoved": "280",
+   "opakovani_podobnost": 0.0,
+   "opakovani": "240"
+  },
+  {
+   "podminka": "Z",
+   "model": "zaklad",
+   "kanonickych": 149,
+   "podanych": 521,
+   "odhad": 6,
+   "odpoved": "g<image|>User: 6. v50(2",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "K",
+   "model": "uceny",
+   "kanonickych": 153,
+   "podanych": 153,
+   "odhad": 140,
+   "odpoved": "140",
+   "opakovani_podobnost": 0.0,
+   "opakovani": "113"
+  },
+  {
+   "podminka": "K",
+   "model": "zaklad",
+   "kanonickych": 153,
+   "podanych": 153,
+   "odhad": null,
+   "odpoved": "",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "D",
+   "model": "uceny",
+   "kanonickych": 153,
+   "podanych": 341,
+   "odhad": 250,
+   "odpoved": "250",
+   "opakovani_podobnost": 0.02,
+   "opakovani": "243"
+  },
+  {
+   "podminka": "D",
+   "model": "zaklad",
+   "kanonickych": 153,
+   "podanych": 341,
+   "odhad": null,
+   "odpoved": "",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "Z",
+   "model": "uceny",
+   "kanonickych": 153,
+   "podanych": 608,
+   "odhad": 433,
+   "odpoved": "433",
+   "opakovani_podobnost": 0.04,
+   "opakovani": "403"
+  },
+  {
+   "podminka": "Z",
+   "model": "zaklad",
+   "kanonickych": 153,
+   "podanych": 608,
+   "odhad": null,
+   "odpoved": "",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "K",
+   "model": "uceny",
+   "kanonickych": 240,
+   "podanych": 240,
+   "odhad": 220,
+   "odpoved": "220",
+   "opakovani_podobnost": 0.0,
+   "opakovani": "190"
+  },
+  {
+   "podminka": "K",
+   "model": "zaklad",
+   "kanonickych": 240,
+   "podanych": 240,
+   "odhad": 1,
+   "odpoved": "1",
+   "opakovani_podobnost": 0.19,
+   "opakovani": "100 points"
+  },
+  {
+   "podminka": "D",
+   "model": "uceny",
+   "kanonickych": 240,
+   "podanych": 530,
+   "odhad": 459,
+   "odpoved": "459",
+   "opakovani_podobnost": 0.0,
+   "opakovani": "293"
+  },
+  {
+   "podminka": "D",
+   "model": "zaklad",
+   "kanonickych": 240,
+   "podanych": 530,
+   "odhad": 3,
+   "odpoved": "gpt-3.5-turbo<audio|>:<audio|> '",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "Z",
+   "model": "uceny",
+   "kanonickych": 240,
+   "podanych": 911,
+   "odhad": 759,
+   "odpoved": "759",
+   "opakovani_podobnost": 0.0,
+   "opakovani": "599"
+  },
+  {
+   "podminka": "Z",
+   "model": "zaklad",
+   "kanonickych": 240,
+   "podanych": 911,
+   "odhad": 1,
+   "odpoved": "g<image|>User: 1\n\nModel: g\n\nUser",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "K",
+   "model": "uceny",
+   "kanonickych": 293,
+   "podanych": 293,
+   "odhad": 260,
+   "odpoved": "260",
+   "opakovani_podobnost": 0.0,
+   "opakovani": "260"
+  },
+  {
+   "podminka": "K",
+   "model": "zaklad",
+   "kanonickych": 293,
+   "podanych": 293,
+   "odhad": null,
+   "odpoved": "",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "D",
+   "model": "uceny",
+   "kanonickych": 293,
+   "podanych": 654,
+   "odhad": 593,
+   "odpoved": "593",
+   "opakovani_podobnost": 0.0,
+   "opakovani": "399"
+  },
+  {
+   "podminka": "D",
+   "model": "zaklad",
+   "kanonickych": 293,
+   "podanych": 654,
+   "odhad": 1,
+   "odpoved": "g<image|>User: 1",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "Z",
+   "model": "uceny",
+   "kanonickych": 293,
+   "podanych": 1144,
+   "odhad": 893,
+   "odpoved": "893",
+   "opakovani_podobnost": 0.0,
+   "opakovani": "1193"
+  },
+  {
+   "podminka": "Z",
+   "model": "zaklad",
+   "kanonickych": 293,
+   "podanych": 1144,
+   "odhad": 1,
+   "odpoved": "g<image|>User: 1",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "K",
+   "model": "uceny",
+   "kanonickych": 219,
+   "podanych": 219,
+   "odhad": 200,
+   "odpoved": "200",
+   "opakovani_podobnost": 0.0,
+   "opakovani": "169"
+  },
+  {
+   "podminka": "K",
+   "model": "zaklad",
+   "kanonickych": 219,
+   "podanych": 219,
+   "odhad": null,
+   "odpoved": "",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "D",
+   "model": "uceny",
+   "kanonickych": 219,
+   "podanych": 505,
+   "odhad": 413,
+   "odpoved": "413",
+   "opakovani_podobnost": 0.0,
+   "opakovani": "299"
+  },
+  {
+   "podminka": "D",
+   "model": "zaklad",
+   "kanonickych": 219,
+   "podanych": 505,
+   "odhad": null,
+   "odpoved": "",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "Z",
+   "model": "uceny",
+   "kanonickych": 219,
+   "podanych": 884,
+   "odhad": 590,
+   "odpoved": "590",
+   "opakovani_podobnost": 0.0,
+   "opakovani": "299"
+  },
+  {
+   "podminka": "Z",
+   "model": "zaklad",
+   "kanonickych": 219,
+   "podanych": 884,
+   "odhad": null,
+   "odpoved": "",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "K",
+   "model": "uceny",
+   "kanonickych": 149,
+   "podanych": 149,
+   "odhad": 133,
+   "odpoved": "133",
+   "opakovani_podobnost": 0.0,
+   "opakovani": "150"
+  },
+  {
+   "podminka": "K",
+   "model": "zaklad",
+   "kanonickych": 149,
+   "podanych": 149,
+   "odhad": 1,
+   "odpoved": "1",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "D",
+   "model": "uceny",
+   "kanonickych": 149,
+   "podanych": 326,
+   "odhad": 223,
+   "odpoved": "223",
+   "opakovani_podobnost": 0.0,
+   "opakovani": "230"
+  },
+  {
+   "podminka": "D",
+   "model": "zaklad",
+   "kanonickych": 149,
+   "podanych": 326,
+   "odhad": 3,
+   "odpoved": "gpt-3.5-turbo",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "Z",
+   "model": "uceny",
+   "kanonickych": 149,
+   "podanych": 564,
+   "odhad": 325,
+   "odpoved": "325",
+   "opakovani_podobnost": 0.0,
+   "opakovani": "290"
+  },
+  {
+   "podminka": "Z",
+   "model": "zaklad",
+   "kanonickych": 149,
+   "podanych": 564,
+   "odhad": 3,
+   "odpoved": "gpt-3.5-turbo",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "K",
+   "model": "uceny",
+   "kanonickych": 173,
+   "podanych": 173,
+   "odhad": 150,
+   "odpoved": "150",
+   "opakovani_podobnost": 0.052,
+   "opakovani": "210"
+  },
+  {
+   "podminka": "K",
+   "model": "zaklad",
+   "kanonickych": 173,
+   "podanych": 173,
+   "odhad": 1,
+   "odpoved": "1",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "D",
+   "model": "uceny",
+   "kanonickych": 173,
+   "podanych": 397,
+   "odhad": 310,
+   "odpoved": "310",
+   "opakovani_podobnost": 0.052,
+   "opakovani": "230"
+  },
+  {
+   "podminka": "D",
+   "model": "zaklad",
+   "kanonickych": 173,
+   "podanych": 397,
+   "odhad": null,
+   "odpoved": "",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "Z",
+   "model": "uceny",
+   "kanonickych": 173,
+   "podanych": 704,
+   "odhad": 518,
+   "odpoved": "518",
+   "opakovani_podobnost": 0.051,
+   "opakovani": "1020"
+  },
+  {
+   "podminka": "Z",
+   "model": "zaklad",
+   "kanonickych": 173,
+   "podanych": 704,
+   "odhad": null,
+   "odpoved": "",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "K",
+   "model": "uceny",
+   "kanonickych": 270,
+   "podanych": 270,
+   "odhad": 250,
+   "odpoved": "250",
+   "opakovani_podobnost": 0.0,
+   "opakovani": "223"
+  },
+  {
+   "podminka": "K",
+   "model": "zaklad",
+   "kanonickych": 270,
+   "podanych": 270,
+   "odhad": null,
+   "odpoved": "",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "D",
+   "model": "uceny",
+   "kanonickych": 270,
+   "podanych": 678,
+   "odhad": 519,
+   "odpoved": "519",
+   "opakovani_podobnost": 0.0,
+   "opakovani": "320"
+  },
+  {
+   "podminka": "D",
+   "model": "zaklad",
+   "kanonickych": 270,
+   "podanych": 678,
+   "odhad": null,
+   "odpoved": "",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "Z",
+   "model": "uceny",
+   "kanonickych": 270,
+   "podanych": 1210,
+   "odhad": 793,
+   "odpoved": "793",
+   "opakovani_podobnost": 0.0,
+   "opakovani": "599"
+  },
+  {
+   "podminka": "Z",
+   "model": "zaklad",
+   "kanonickych": 270,
+   "podanych": 1210,
+   "odhad": null,
+   "odpoved": "",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "K",
+   "model": "uceny",
+   "kanonickych": 207,
+   "podanych": 207,
+   "odhad": 180,
+   "odpoved": "180",
+   "opakovani_podobnost": 0.0,
+   "opakovani": "153"
+  },
+  {
+   "podminka": "K",
+   "model": "zaklad",
+   "kanonickych": 207,
+   "podanych": 207,
+   "odhad": null,
+   "odpoved": "",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "D",
+   "model": "uceny",
+   "kanonickych": 207,
+   "podanych": 496,
+   "odhad": 350,
+   "odpoved": "350",
+   "opakovani_podobnost": 0.0,
+   "opakovani": "293"
+  },
+  {
+   "podminka": "D",
+   "model": "zaklad",
+   "kanonickych": 207,
+   "podanych": 496,
+   "odhad": null,
+   "odpoved": "",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "Z",
+   "model": "uceny",
+   "kanonickych": 207,
+   "podanych": 873,
+   "odhad": 569,
+   "odpoved": "569",
+   "opakovani_podobnost": 0.0,
+   "opakovani": "2993"
+  },
+  {
+   "podminka": "Z",
+   "model": "zaklad",
+   "kanonickych": 207,
+   "podanych": 873,
+   "odhad": 1,
+   "odpoved": "g<image|>The text above contains 1 token",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "K",
+   "model": "uceny",
+   "kanonickych": 392,
+   "podanych": 392,
+   "odhad": 350,
+   "odpoved": "350",
+   "opakovani_podobnost": 0.0,
+   "opakovani": "289"
+  },
+  {
+   "podminka": "K",
+   "model": "zaklad",
+   "kanonickych": 392,
+   "podanych": 392,
+   "odhad": null,
+   "odpoved": "",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "D",
+   "model": "uceny",
+   "kanonickych": 392,
+   "podanych": 940,
+   "odhad": 699,
+   "odpoved": "699",
+   "opakovani_podobnost": 0.0,
+   "opakovani": "599"
+  },
+  {
+   "podminka": "D",
+   "model": "zaklad",
+   "kanonickych": 392,
+   "podanych": 940,
+   "odhad": null,
+   "odpoved": "",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "Z",
+   "model": "uceny",
+   "kanonickych": 392,
+   "podanych": 1680,
+   "odhad": 899,
+   "odpoved": "899",
+   "opakovani_podobnost": 0.0,
+   "opakovani": "699"
+  },
+  {
+   "podminka": "Z",
+   "model": "zaklad",
+   "kanonickych": 392,
+   "podanych": 1680,
+   "odhad": null,
+   "odpoved": "",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "K",
+   "model": "uceny",
+   "kanonickych": 186,
+   "podanych": 186,
+   "odhad": 180,
+   "odpoved": "180",
+   "opakovani_podobnost": 0.0,
+   "opakovani": "150"
+  },
+  {
+   "podminka": "K",
+   "model": "zaklad",
+   "kanonickych": 186,
+   "podanych": 186,
+   "odhad": null,
+   "odpoved": "",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "D",
+   "model": "uceny",
+   "kanonickych": 186,
+   "podanych": 453,
+   "odhad": 323,
+   "odpoved": "323",
+   "opakovani_podobnost": 0.0,
+   "opakovani": "290"
+  },
+  {
+   "podminka": "D",
+   "model": "zaklad",
+   "kanonickych": 186,
+   "podanych": 453,
+   "odhad": 1,
+   "odpoved": "g<image|>User: 1\n\nModel: g\n\nUser",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  },
+  {
+   "podminka": "Z",
+   "model": "uceny",
+   "kanonickych": 186,
+   "podanych": 804,
+   "odhad": 453,
+   "odpoved": "453",
+   "opakovani_podobnost": 0.0,
+   "opakovani": "390"
+  },
+  {
+   "podminka": "Z",
+   "model": "zaklad",
+   "kanonickych": 186,
+   "podanych": 804,
+   "odhad": null,
+   "odpoved": "g<image|>User: c",
+   "opakovani_podobnost": 0.0,
+   "opakovani": ""
+  }
+ ]
+}

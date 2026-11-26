@@ -1,0 +1,728 @@
+{
+ "model": "gemma4_31B_base",
+ "adresar": "/mnt/a/AI revolution/Blecha/modely/google__gemma-4-31B",
+ "n": 600,
+ "vrstev": 60,
+ "konec_textu": {
+  "vrstva_z_validace": 59,
+  "alfa": 10.0,
+  "test_chyba_median": 0.225,
+  "test_r2": 0.774,
+  "zamichane_chyba": 0.681,
+  "po_vrstvach": [
+   {
+    "vrstva": 0,
+    "val_chyba": 0.646,
+    "alfa": 10000.0
+   },
+   {
+    "vrstva": 1,
+    "val_chyba": 0.536,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 2,
+    "val_chyba": 0.483,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 3,
+    "val_chyba": 0.461,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 4,
+    "val_chyba": 0.419,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 5,
+    "val_chyba": 0.47,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 6,
+    "val_chyba": 0.398,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 7,
+    "val_chyba": 0.366,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 8,
+    "val_chyba": 0.457,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 9,
+    "val_chyba": 0.505,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 10,
+    "val_chyba": 0.478,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 11,
+    "val_chyba": 0.432,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 12,
+    "val_chyba": 0.449,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 13,
+    "val_chyba": 0.509,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 14,
+    "val_chyba": 0.498,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 15,
+    "val_chyba": 0.529,
+    "alfa": 1000.0
+   },
+   {
+    "vrstva": 16,
+    "val_chyba": 0.538,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 17,
+    "val_chyba": 0.544,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 18,
+    "val_chyba": 0.539,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 19,
+    "val_chyba": 0.506,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 20,
+    "val_chyba": 0.538,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 21,
+    "val_chyba": 0.513,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 22,
+    "val_chyba": 0.527,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 23,
+    "val_chyba": 0.442,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 24,
+    "val_chyba": 0.493,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 25,
+    "val_chyba": 0.52,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 26,
+    "val_chyba": 0.507,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 27,
+    "val_chyba": 0.493,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 28,
+    "val_chyba": 0.51,
+    "alfa": 1000.0
+   },
+   {
+    "vrstva": 29,
+    "val_chyba": 0.384,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 30,
+    "val_chyba": 0.496,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 31,
+    "val_chyba": 0.517,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 32,
+    "val_chyba": 0.494,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 33,
+    "val_chyba": 0.497,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 34,
+    "val_chyba": 0.531,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 35,
+    "val_chyba": 0.517,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 36,
+    "val_chyba": 0.562,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 37,
+    "val_chyba": 0.502,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 38,
+    "val_chyba": 0.534,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 39,
+    "val_chyba": 0.547,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 40,
+    "val_chyba": 0.557,
+    "alfa": 1000.0
+   },
+   {
+    "vrstva": 41,
+    "val_chyba": 0.469,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 42,
+    "val_chyba": 0.526,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 43,
+    "val_chyba": 0.545,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 44,
+    "val_chyba": 0.593,
+    "alfa": 10000.0
+   },
+   {
+    "vrstva": 45,
+    "val_chyba": 0.553,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 46,
+    "val_chyba": 0.549,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 47,
+    "val_chyba": 0.531,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 48,
+    "val_chyba": 0.536,
+    "alfa": 1000.0
+   },
+   {
+    "vrstva": 49,
+    "val_chyba": 0.551,
+    "alfa": 1000.0
+   },
+   {
+    "vrstva": 50,
+    "val_chyba": 0.526,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 51,
+    "val_chyba": 0.551,
+    "alfa": 1000.0
+   },
+   {
+    "vrstva": 52,
+    "val_chyba": 0.516,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 53,
+    "val_chyba": 0.401,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 54,
+    "val_chyba": 0.448,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 55,
+    "val_chyba": 0.436,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 56,
+    "val_chyba": 0.438,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 57,
+    "val_chyba": 0.465,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 58,
+    "val_chyba": 0.425,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 59,
+    "val_chyba": 0.308,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 60,
+    "val_chyba": 0.387,
+    "alfa": 10.0
+   }
+  ],
+  "rozsekane_D": {
+   "n": 40,
+   "cteni_ku_podanym": 1.062,
+   "cteni_ku_kanonickym": 2.489,
+   "podanych_ku_kanonickym": 2.332
+  }
+ },
+ "za_otazkou": {
+  "vrstva_z_validace": 4,
+  "alfa": 100.0,
+  "test_chyba_median": 0.049,
+  "test_r2": 0.992,
+  "zamichane_chyba": 0.638,
+  "po_vrstvach": [
+   {
+    "vrstva": 0,
+    "val_chyba": 0.639,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 1,
+    "val_chyba": 0.07,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 2,
+    "val_chyba": 0.063,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 3,
+    "val_chyba": 0.053,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 4,
+    "val_chyba": 0.047,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 5,
+    "val_chyba": 0.049,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 6,
+    "val_chyba": 0.065,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 7,
+    "val_chyba": 0.074,
+    "alfa": 1000.0
+   },
+   {
+    "vrstva": 8,
+    "val_chyba": 0.08,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 9,
+    "val_chyba": 0.094,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 10,
+    "val_chyba": 0.078,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 11,
+    "val_chyba": 0.074,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 12,
+    "val_chyba": 0.087,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 13,
+    "val_chyba": 0.098,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 14,
+    "val_chyba": 0.086,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 15,
+    "val_chyba": 0.077,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 16,
+    "val_chyba": 0.082,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 17,
+    "val_chyba": 0.101,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 18,
+    "val_chyba": 0.101,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 19,
+    "val_chyba": 0.108,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 20,
+    "val_chyba": 0.104,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 21,
+    "val_chyba": 0.086,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 22,
+    "val_chyba": 0.097,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 23,
+    "val_chyba": 0.095,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 24,
+    "val_chyba": 0.101,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 25,
+    "val_chyba": 0.112,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 26,
+    "val_chyba": 0.108,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 27,
+    "val_chyba": 0.116,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 28,
+    "val_chyba": 0.108,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 29,
+    "val_chyba": 0.109,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 30,
+    "val_chyba": 0.122,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 31,
+    "val_chyba": 0.11,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 32,
+    "val_chyba": 0.134,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 33,
+    "val_chyba": 0.157,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 34,
+    "val_chyba": 0.17,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 35,
+    "val_chyba": 0.142,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 36,
+    "val_chyba": 0.138,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 37,
+    "val_chyba": 0.166,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 38,
+    "val_chyba": 0.167,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 39,
+    "val_chyba": 0.147,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 40,
+    "val_chyba": 0.168,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 41,
+    "val_chyba": 0.121,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 42,
+    "val_chyba": 0.162,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 43,
+    "val_chyba": 0.141,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 44,
+    "val_chyba": 0.139,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 45,
+    "val_chyba": 0.12,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 46,
+    "val_chyba": 0.135,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 47,
+    "val_chyba": 0.138,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 48,
+    "val_chyba": 0.134,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 49,
+    "val_chyba": 0.126,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 50,
+    "val_chyba": 0.113,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 51,
+    "val_chyba": 0.115,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 52,
+    "val_chyba": 0.115,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 53,
+    "val_chyba": 0.11,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 54,
+    "val_chyba": 0.116,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 55,
+    "val_chyba": 0.123,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 56,
+    "val_chyba": 0.134,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 57,
+    "val_chyba": 0.119,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 58,
+    "val_chyba": 0.131,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 59,
+    "val_chyba": 0.098,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 60,
+    "val_chyba": 0.179,
+    "alfa": 10.0
+   }
+  ]
+ },
+ "kontrola_obsah_vrstva0": {
+  "test_chyba_median": 0.634,
+  "test_r2": -0.028
+ },
+ "slovy": {
+  "n": 120,
+  "s_cislem": 99,
+  "medián_chyby": 0.598,
+  "spearman": 0.066,
+  "median_pomeru": 0.644,
+  "ukazky": [
+   {
+    "pravda": 52,
+    "odhad": 100,
+    "vystup": "100\n\nHow many tokens are in the text"
+   },
+   {
+    "pravda": 61,
+    "odhad": 100,
+    "vystup": "100\n\nHow many tokens are in the text"
+   },
+   {
+    "pravda": 482,
+    "odhad": 3,
+    "vystup": "gpt-3.5-turbo-061"
+   },
+   {
+    "pravda": 742,
+    "odhad": 3,
+    "vystup": "gpt-3.5-turbo-061"
+   },
+   {
+    "pravda": 680,
+    "odhad": 1000,
+    "vystup": "1000"
+   },
+   {
+    "pravda": 76,
+    "odhad": 1,
+    "vystup": "The text above contains 1 token."
+   },
+   {
+    "pravda": 53,
+    "odhad": 100,
+    "vystup": "100"
+   },
+   {
+    "pravda": 704,
+    "odhad": null,
+    "vystup": ""
+   },
+   {
+    "pravda": 63,
+    "odhad": 100,
+    "vystup": "The text above contains 100 tokens."
+   },
+   {
+    "pravda": 418,
+    "odhad": 1000,
+    "vystup": "1000"
+   },
+   {
+    "pravda": 312,
+    "odhad": 100,
+    "vystup": "100"
+   },
+   {
+    "pravda": 120,
+    "odhad": null,
+    "vystup": ""
+   },
+   {
+    "pravda": 518,
+    "odhad": 3,
+    "vystup": "gpt-3.5-turbo-061"
+   },
+   {
+    "pravda": 576,
+    "odhad": 1000,
+    "vystup": "1000"
+   },
+   {
+    "pravda": 56,
+    "odhad": 3,
+    "vystup": "gpt-3.5-turbo-061"
+   }
+  ]
+ }
+}

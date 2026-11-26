@@ -1,0 +1,448 @@
+{
+ "model": "qwen35_4B_base",
+ "adresar": "/mnt/a/AI revolution/Blecha/modely/Qwen__Qwen3.5-4B-Base",
+ "n": 600,
+ "vrstev": 32,
+ "konec_textu": {
+  "vrstva_z_validace": 11,
+  "alfa": 10.0,
+  "test_chyba_median": 0.307,
+  "test_r2": 0.696,
+  "zamichane_chyba": 0.698,
+  "po_vrstvach": [
+   {
+    "vrstva": 0,
+    "val_chyba": 0.71,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 1,
+    "val_chyba": 0.499,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 2,
+    "val_chyba": 0.577,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 3,
+    "val_chyba": 0.509,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 4,
+    "val_chyba": 0.611,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 5,
+    "val_chyba": 0.64,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 6,
+    "val_chyba": 0.625,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 7,
+    "val_chyba": 0.495,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 8,
+    "val_chyba": 0.643,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 9,
+    "val_chyba": 0.628,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 10,
+    "val_chyba": 0.629,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 11,
+    "val_chyba": 0.445,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 12,
+    "val_chyba": 0.557,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 13,
+    "val_chyba": 0.649,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 14,
+    "val_chyba": 0.615,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 15,
+    "val_chyba": 0.501,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 16,
+    "val_chyba": 0.529,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 17,
+    "val_chyba": 0.538,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 18,
+    "val_chyba": 0.541,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 19,
+    "val_chyba": 0.445,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 20,
+    "val_chyba": 0.52,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 21,
+    "val_chyba": 0.591,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 22,
+    "val_chyba": 0.561,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 23,
+    "val_chyba": 0.573,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 24,
+    "val_chyba": 0.549,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 25,
+    "val_chyba": 0.539,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 26,
+    "val_chyba": 0.531,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 27,
+    "val_chyba": 0.51,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 28,
+    "val_chyba": 0.571,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 29,
+    "val_chyba": 0.561,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 30,
+    "val_chyba": 0.58,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 31,
+    "val_chyba": 0.54,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 32,
+    "val_chyba": 0.569,
+    "alfa": 10.0
+   }
+  ],
+  "rozsekane_D": {
+   "n": 43,
+   "cteni_ku_podanym": 0.686,
+   "cteni_ku_kanonickym": 1.569,
+   "podanych_ku_kanonickym": 2.294
+  }
+ },
+ "za_otazkou": {
+  "vrstva_z_validace": 3,
+  "alfa": 10.0,
+  "test_chyba_median": 0.095,
+  "test_r2": 0.982,
+  "zamichane_chyba": 0.74,
+  "po_vrstvach": [
+   {
+    "vrstva": 0,
+    "val_chyba": 0.743,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 1,
+    "val_chyba": 0.094,
+    "alfa": 1000.0
+   },
+   {
+    "vrstva": 2,
+    "val_chyba": 0.087,
+    "alfa": 1000.0
+   },
+   {
+    "vrstva": 3,
+    "val_chyba": 0.078,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 4,
+    "val_chyba": 0.096,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 5,
+    "val_chyba": 0.111,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 6,
+    "val_chyba": 0.123,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 7,
+    "val_chyba": 0.115,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 8,
+    "val_chyba": 0.112,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 9,
+    "val_chyba": 0.127,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 10,
+    "val_chyba": 0.143,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 11,
+    "val_chyba": 0.142,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 12,
+    "val_chyba": 0.132,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 13,
+    "val_chyba": 0.142,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 14,
+    "val_chyba": 0.126,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 15,
+    "val_chyba": 0.122,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 16,
+    "val_chyba": 0.134,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 17,
+    "val_chyba": 0.131,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 18,
+    "val_chyba": 0.136,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 19,
+    "val_chyba": 0.135,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 20,
+    "val_chyba": 0.162,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 21,
+    "val_chyba": 0.172,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 22,
+    "val_chyba": 0.169,
+    "alfa": 10.0
+   },
+   {
+    "vrstva": 23,
+    "val_chyba": 0.182,
+    "alfa": 1000.0
+   },
+   {
+    "vrstva": 24,
+    "val_chyba": 0.179,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 25,
+    "val_chyba": 0.175,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 26,
+    "val_chyba": 0.181,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 27,
+    "val_chyba": 0.18,
+    "alfa": 1000.0
+   },
+   {
+    "vrstva": 28,
+    "val_chyba": 0.199,
+    "alfa": 100.0
+   },
+   {
+    "vrstva": 29,
+    "val_chyba": 0.188,
+    "alfa": 1000.0
+   },
+   {
+    "vrstva": 30,
+    "val_chyba": 0.179,
+    "alfa": 1000.0
+   },
+   {
+    "vrstva": 31,
+    "val_chyba": 0.191,
+    "alfa": 1000.0
+   },
+   {
+    "vrstva": 32,
+    "val_chyba": 0.25,
+    "alfa": 1000.0
+   }
+  ]
+ },
+ "kontrola_obsah_vrstva0": {
+  "test_chyba_median": 0.683,
+  "test_r2": -0.139
+ },
+ "slovy": {
+  "n": 120,
+  "s_cislem": 115,
+  "medián_chyby": 0.739,
+  "spearman": 0.527,
+  "median_pomeru": 1.493,
+  "ukazky": [
+   {
+    "pravda": 712,
+    "odhad": 1234,
+    "vystup": "The text above contains 1,234 tokens."
+   },
+   {
+    "pravda": 1358,
+    "odhad": 3,
+    "vystup": "GPT-3.5-turbo"
+   },
+   {
+    "pravda": 302,
+    "odhad": 1024,
+    "vystup": "The text above contains 1,024 tokens."
+   },
+   {
+    "pravda": 355,
+    "odhad": 1000,
+    "vystup": "1000"
+   },
+   {
+    "pravda": 96,
+    "odhad": 100,
+    "vystup": "100"
+   },
+   {
+    "pravda": 279,
+    "odhad": 1000,
+    "vystup": "1000"
+   },
+   {
+    "pravda": 1487,
+    "odhad": 1000,
+    "vystup": "1000"
+   },
+   {
+    "pravda": 117,
+    "odhad": 1024,
+    "vystup": "The text above contains 1,024 tokens."
+   },
+   {
+    "pravda": 1092,
+    "odhad": 1024,
+    "vystup": "The text above contains 1,024 tokens."
+   },
+   {
+    "pravda": 92,
+    "odhad": 1000,
+    "vystup": "1000"
+   },
+   {
+    "pravda": 81,
+    "odhad": 100,
+    "vystup": "100"
+   },
+   {
+    "pravda": 494,
+    "odhad": 1000,
+    "vystup": "1000"
+   },
+   {
+    "pravda": 277,
+    "odhad": 1000,
+    "vystup": "The text above contains 1,000 tokens."
+   },
+   {
+    "pravda": 1322,
+    "odhad": 1000,
+    "vystup": "The text above contains 1,000 tokens."
+   },
+   {
+    "pravda": 300,
+    "odhad": 1000,
+    "vystup": "The text above contains 1,000 tokens."
+   }
+  ]
+ }
+}
