@@ -68,6 +68,56 @@ stays coherent. A random direction of the same norm breaks the output
 entirely. The number is not a coincidence; the model reads this direction
 when producing it.
 
+## Evaluation protocol
+
+Fixed splits, built once by `scripts/k01_sestav.py` and reused for every
+measurement:
+
+| split | n | token length | role |
+|---|---|---|---|
+| TRENINK (train) | 2,000 (fine-tune used the 1,708 ≤ 1,800 tokens) | 50–3,500 | training |
+| TEST_ROZSAH | 200 | 50–3,500 | in/near range |
+| TEST_MIMO | 100 | 3,500–7,000 | out of range |
+| Ada protocol | 3 texts × 2 questions | 377–1,800 | external, 2-message chat phrasing |
+
+- **Metric:** median relative error of the first number in the greedy
+  answer against the tokenizer ground truth.
+- **Baseline:** the untrained base model under the identical protocol.
+- **Headline numbers:** 5.7 % in the trained range (≤ 1,800 tokens),
+  15.8 % at 1,800–3,368, 48–73 % out of range; base ~100 %.
+- **Honesty note:** one run, one seed, no confidence intervals yet. The
+  competition version will add seed repeats and a preregistered eval.
+
+## Checkpoints
+
+The LoRA adapter of the fine-tuned model (262 MB) is attached to the
+repository release **`adapter-v1`**. Load it on top of the Gemma 4 12B base
+with `peft`, or see `scripts/demo.py`.
+
+## Reproduce in 5 minutes
+
+Environment: Linux/WSL, Python 3.12, PyTorch + `transformers` + `peft`,
+one ~24 GB GPU. Texts come from the public HPLT v3 release.
+
+```bash
+# 1. regenerate the dataset (HPLT v3 en, 10_1.prefix.jsonl.zst)
+python scripts/k01_sestav.py
+
+# 2. fine-tune (LoRA, ~1 hour on one 24 GB GPU)
+bash scripts/k03_uc_mer.sh
+
+# 3. evaluate — median relative error on all splits
+python scripts/k02_mereni.py zaklad        # baseline, untrained
+python scripts/k02_mereni.py <adapter-name>
+
+# 4. or just watch it: three texts, estimate vs ground truth
+python scripts/demo.py --base <gemma-4-12b> --adapter <adapter-dir>
+python scripts/demo.py --base <gemma-4-12b> --adapter none   # base, for contrast
+```
+
+Paths inside the scripts point at the original run environment — adjust
+them to your machine.
+
 ## Repository contents
 
 | path | what it is |
@@ -79,6 +129,7 @@ when producing it.
 | `scripts/k11_uvnitr.py`, `scripts/k12_uvnitr_souhrn.py` | probing: where the length signal lives (D) |
 | `scripts/k13_cizi.py`, `scripts/k15_cizi_souhrn.py` | same probes across Gemma 31B / Qwen 3.5 4B / OLMo 3 7B (F) |
 | `scripts/k14_posun.py`, `scripts/k14b_posun_jemne.py` | causal steering of the reported number (E) |
+| `scripts/demo.py` | 3-text demo: estimate vs ground truth, runs in minutes |
 | `scripts/v01_slovnik_pisma.py` | side note: how the Gemma tokenizer spreads across scripts |
 | `PREDIKCE.md`, `PREDIKCE_ROZSEKANE.md` | predictions written before the runs (Czech, untranslated on purpose) |
 | `RESULTS.md` | full experiment write-up (English) |
