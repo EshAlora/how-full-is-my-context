@@ -78,7 +78,9 @@ measurement:
 | TRENINK (train) | 2,000 (fine-tune used the 1,708 ≤ 1,800 tokens) | 50–3,500 | training |
 | TEST_ROZSAH | 200 | 50–3,500 | in/near range |
 | TEST_MIMO | 100 | 3,500–7,000 | out of range |
-| Ada protocol | 3 texts × 2 questions | 377–1,800 | external, 2-message chat phrasing |
+| Ada protocol (`k05_ada_protokol.py`) | 3 texts, each asked **twice** — once for tokens, once for characters — in a 2-message chat | 377–1,800 | external phrasing |
+
+(`scripts/demo.py` is a separate, smaller demo: one question per text.)
 
 - **Metric:** median relative error of the first number in the greedy
   answer against the tokenizer ground truth.
@@ -94,7 +96,7 @@ The LoRA adapter of the fine-tuned model (262 MB) is attached to the
 repository release **`adapter-v1`**. Load it on top of the Gemma 4 12B base
 with `peft`, or see `scripts/demo.py`.
 
-## Reproduce in 5 minutes
+## Reproduce the experiment
 
 Environment: Linux/WSL, Python 3.12, PyTorch + `transformers` + `peft`,
 one ~24 GB GPU. Texts come from the public HPLT v3 release.
@@ -108,15 +110,27 @@ bash scripts/k03_uc_mer.sh
 
 # 3. evaluate — median relative error on all splits
 python scripts/k02_mereni.py zaklad        # baseline, untrained
-python scripts/k02_mereni.py <adapter-name>
-
-# 4. or just watch it: three texts, estimate vs ground truth
-python scripts/demo.py --base <gemma-4-12b> --adapter <adapter-dir>
-python scripts/demo.py --base <gemma-4-12b> --adapter none   # base, for contrast
+python scripts/k02_mereni.py ADAPTER_NAME
 ```
 
 Paths inside the scripts point at the original run environment — adjust
 them to your machine.
+
+### Five-minute demo
+
+No training, no dataset — just the base model (a Hugging Face id or local
+path) and the adapter from the `adapter-v1` release:
+
+```bash
+BASE_MODEL=google/gemma-4-12b        # or a local path to the base model
+ADAPTER_DIR=/path/to/adapter-v1      # unpacked release asset
+
+python scripts/demo.py --base "$BASE_MODEL" --adapter "$ADAPTER_DIR"
+python scripts/demo.py --base "$BASE_MODEL" --adapter none   # base, for contrast
+```
+
+Three texts, one question each: the model's spoken estimate against the
+tokenizer ground truth.
 
 ## Repository contents
 
