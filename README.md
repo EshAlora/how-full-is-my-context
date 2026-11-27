@@ -149,6 +149,27 @@ the window size, a handful do not, and the fine-tuned 12B sits among them.
 The sample is too small for a claim; the controlled results above are the
 evidence.
 
+## Reproducing in Halo
+
+We verified the Halo pipeline on a single rented RTX 4090 (Vast, ~$0.25 total):
+the official `halo:blackwell` image runs directly as the instance image, and
+the SFT entry point trains Gemma-4 E4B-it + LoRA on UltraChat out of the box —
+10 steps in 14 s, standard PEFT checkpoint. The config is in
+[`halo/e4b-it-lora-test.yaml`](halo/e4b-it-lora-test.yaml):
+
+```bash
+git clone https://github.com/whitecircle/halo && cd halo
+torchrun --nproc_per_node=1 scripts/training/sft.py halo/e4b-it-lora-test.yaml
+```
+
+Two things the docs don't tell you: `lora_target_modules` is mandatory (PEFT
+refuses to start without it; on MoE keep to attention projections), and E4B-it
+is multimodal — its audio tower refuses SDPA and gemma4 has no text-only
+sibling, so `attn_implementation: eager` is the way through on this model.
+
+This is a pipeline smoke test on UltraChat, clearly separate from the pilot
+runs above: the competition work retrains the introspection dataset in Halo.
+
 ## Repository contents
 
 | path | what it is |
@@ -161,6 +182,7 @@ evidence.
 | `scripts/k13_cizi.py`, `scripts/k15_cizi_souhrn.py` | same probes across Gemma 31B / Qwen 3.5 4B / OLMo 3 7B (F) |
 | `scripts/k14_posun.py`, `scripts/k14b_posun_jemne.py` | causal steering of the reported number (E) |
 | `scripts/demo.py` | 3-text demo: estimate vs ground truth, runs in minutes |
+| `halo/e4b-it-lora-test.yaml` | verified Halo pipeline smoke test (see above) |
 | `scripts/fig_error_vs_length.py` | regenerates the figure above from `results/` |
 | `scripts/v01_slovnik_pisma.py` | side note: how the Gemma tokenizer spreads across scripts |
 | `PREDIKCE.md`, `PREDIKCE_ROZSEKANE.md` | predictions written before the runs (Czech, untranslated on purpose) |
