@@ -5,7 +5,9 @@
 > 5.7 % after 1 hour of LoRA (base model: ~100 %). During the competition we
 > will reproduce the pipeline in Halo and run the experiment it enables:
 > does training on a **wider range of lengths** (up to 8k tokens) reduce the
-> out-of-range error, which is currently 48–73 %?
+> out-of-range error, which is currently 48–73 %? The Halo pipeline itself is
+> already verified — see [Reproducing in Halo](#reproducing-in-halo): a
+> 10-step Gemma-4 E4B-it LoRA run on a single rented RTX 4090.
 
 LLMs process tens of thousands of tokens, yet no model can tell you how many
 it is currently holding. Ask "how many tokens are above this question?" and
@@ -158,8 +160,11 @@ the SFT entry point trains Gemma-4 E4B-it + LoRA on UltraChat out of the box —
 [`halo/e4b-it-lora-test.yaml`](halo/e4b-it-lora-test.yaml):
 
 ```bash
+# the config lives in THIS repository — point Halo at your checkout
+CONFIG=/path/to/how-full-is-my-context/halo/e4b-it-lora-test.yaml
+
 git clone https://github.com/whitecircle/halo && cd halo
-torchrun --nproc_per_node=1 scripts/training/sft.py halo/e4b-it-lora-test.yaml
+torchrun --nproc_per_node=1 scripts/training/sft.py "$CONFIG"
 ```
 
 Two things the docs don't tell you: `lora_target_modules` is mandatory (PEFT
