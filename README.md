@@ -23,11 +23,17 @@ or *feel*?**
 
 ## Results
 
+![Error of the spoken estimate vs true context length](assets/error_vs_length.png)
+
 **1. It works — within the trained range.**
 - Base model: median error ~100 % (often no number at all; when it does
   answer, it guesses by genre).
-- After 1 hour of LoRA: median error **5.7 %** in the trained range, on par
-  with the best large models we benchmarked on the same protocol.
+- After 1 hour of LoRA: median error **5.7 %** in the trained range. On an
+  external 2-message protocol its median estimate/true was 0.89–1.02
+  (ρ 0.90) — matching the best of the ~50 large models we benchmarked on
+  the same protocol, whose field median was 1.26. Most of that field still
+  answers by genre or with the window size; a handful do not, and the
+  fine-tuned 12B sits among them.
 - Outside the trained range (3.5k–7k tokens): errors jump to 48–73 % — the
   skill does not extrapolate for free.
 
@@ -144,6 +150,7 @@ tokenizer ground truth.
 | `scripts/k13_cizi.py`, `scripts/k15_cizi_souhrn.py` | same probes across Gemma 31B / Qwen 3.5 4B / OLMo 3 7B (F) |
 | `scripts/k14_posun.py`, `scripts/k14b_posun_jemne.py` | causal steering of the reported number (E) |
 | `scripts/demo.py` | 3-text demo: estimate vs ground truth, runs in minutes |
+| `scripts/fig_error_vs_length.py` | regenerates the figure above from `results/` |
 | `scripts/v01_slovnik_pisma.py` | side note: how the Gemma tokenizer spreads across scripts |
 | `PREDIKCE.md`, `PREDIKCE_ROZSEKANE.md` | predictions written before the runs (Czech, untranslated on purpose) |
 | `RESULTS.md` | full experiment write-up (English) |
@@ -166,6 +173,9 @@ contain only numbers and model answers.
 
 One model family, one seed, one 1-hour fine-tune, English only, lengths up
 to 1,800 tokens (probing up to 7k). Exploratory, not a preregistered study.
+The error also steps up sharply right past the trained range — 5.7 % up to
+1,800 tokens, 15.8 % at 1,800–3,368: interpolation rides along, true
+extrapolation falls (48–73 % beyond the split).
 
 ## Next
 
@@ -174,8 +184,10 @@ and push the out-of-range extrapolation — work in progress.
 
 ## License
 
-Code: MIT. Model answers and aggregated results: CC BY 4.0. HPLT texts are
-not included (rights remain with the original authors).
+Code: MIT. Model answers and aggregated results: CC BY 4.0. The LoRA adapter
+(`adapter-v1` release) is a derivative of Gemma and is distributed under the
+Gemma Terms of Use. HPLT texts are not included (rights remain with the
+original authors).
 
 ---
 
