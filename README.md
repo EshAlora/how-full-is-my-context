@@ -1,14 +1,20 @@
 # How Full Is My Context?
 
+> **Competition plan (Halo, Dec 1–10, Best Gemma post-train track).**
+> Gemma 4 12B already estimates its own context length to a median error of
+> 5.7 % after 1 hour of LoRA (base model: ~100 %). During the competition we
+> will reproduce the pipeline in Halo and run the experiment it enables:
+> does training on a **wider range of lengths** (up to 8k tokens) reduce the
+> out-of-range error, which is currently 48–73 %?
+
 LLMs process tens of thousands of tokens, yet no model can tell you how many
 it is currently holding. Ask "how many tokens are above this question?" and
 even frontier models answer with their window size, a genre answer, or plain
 nonsense. The information, however, is inside the model — positions are
 attended to from the very first layer.
 
-We asked a simple question: **can a small open model be taught to accurately
-report the number of tokens in its own context — and does it then *count*,
-or *feel*?**
+We asked a simple question: **can a small open model be taught to estimate
+its own context length — and does it then *count*, or *feel*?**
 
 ## What we did
 
@@ -28,12 +34,7 @@ or *feel*?**
 **1. It works — within the trained range.**
 - Base model: median error ~100 % (often no number at all; when it does
   answer, it guesses by genre).
-- After 1 hour of LoRA: median error **5.7 %** in the trained range. On an
-  external 2-message protocol its median estimate/true was 0.89–1.02
-  (ρ 0.90) — matching the best of the ~50 large models we benchmarked on
-  the same protocol, whose field median was 1.26. Most of that field still
-  answers by genre or with the window size; a handful do not, and the
-  fine-tuned 12B sits among them.
+- After 1 hour of LoRA: median error **5.7 %** in the trained range.
 - Outside the trained range (3.5k–7k tokens): errors jump to 48–73 % — the
   skill does not extrapolate for free.
 
@@ -137,6 +138,16 @@ python scripts/demo.py --base "$BASE_MODEL" --adapter none   # base, for contras
 
 Three texts, one question each: the model's spoken estimate against the
 tokenizer ground truth.
+
+## External protocol (3 texts — anecdote, not headline evidence)
+
+On a 2-message chat protocol with different phrasing (`k05_ada_protokol.py`),
+using only 3 texts, the fine-tuned model's median estimate/true was
+0.89–1.02 (ρ 0.90). For context: we benchmarked ~50 large models on the
+same protocol, whose field median was 1.26 — most answer by genre or with
+the window size, a handful do not, and the fine-tuned 12B sits among them.
+The sample is too small for a claim; the controlled results above are the
+evidence.
 
 ## Repository contents
 
