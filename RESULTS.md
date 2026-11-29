@@ -1,6 +1,6 @@
 # Results — Can a model estimate how full its context is? (Gemma 4 12B, Nov 16–20, 2026)
 
-Idea by Ashi (EshAlora). Data: HPLT 3 en (public web text), counts computed
+Idea by EshAlora. Data: HPLT 3 en (public web text), counts computed
 by a script; only an open model was trained on it. Predictions were written
 down before the run, without any lock-in (`PREDIKCE.md`, Czech).
 
