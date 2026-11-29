@@ -108,7 +108,13 @@ with `peft`, or see `scripts/demo.py`.
 ## Reproduce the experiment
 
 Environment: Linux/WSL, Python 3.12, PyTorch + `transformers` + `peft`,
-one ~24 GB GPU. Texts come from the public HPLT v3 release.
+one ~24 GB GPU — pinned in [`requirements.txt`](requirements.txt):
+
+```bash
+pip install -r requirements.txt
+```
+
+Texts come from the public HPLT v3 release.
 
 ```bash
 # 1. regenerate the dataset (HPLT v3 en, 10_1.prefix.jsonl.zst)

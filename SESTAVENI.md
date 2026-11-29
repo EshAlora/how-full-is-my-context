@@ -3,9 +3,9 @@
 *English: Dataset construction for the context-length experiment (`k01_sestav.py`),
 source file `10_1.prefix.jsonl.zst` (HPLT 3 en):*
 
-- *TRENINK (train): 2,000 rows, length 50–3,500 tokens, median 420, 34 % of questions about characters*
-- *TEST_ROZSAH (in-range test): 200 rows, length 50–3,500 tokens, median 537, 29 % character questions*
-- *TEST_MIMO (out-of-range test): 100 rows, length 3,500–7,000 tokens, median 4,822, 29 % character questions*
+- *TRENINK (train): 2,000 rows, length 50–3500 tokens, median 420, 34 % of questions about characters*
+- *TEST_ROZSAH (in-range test): 200 rows, length 50–3500 tokens, median 537, 29 % character questions*
+- *TEST_MIMO (out-of-range test): 100 rows, length 3500–7000 tokens, median 4822, 29 % character questions*
 
 zdroj: 10_1.prefix.jsonl.zst (HPLT 3 en)
 
