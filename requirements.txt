@@ -1,0 +1,11 @@
+# Pinned to the environment the experiments ran in (WSL, single AMD GPU).
+# torch is the ROCm build — on NVIDIA, install the CUDA build of the same version.
+torch==2.11.0
+transformers==5.18.0
+peft==0.21.2
+datasets==5.0.1          # used by the fine-tuning run (scripts/k03_uc_mer.sh)
+accelerate==1.15.0
+tokenizers==0.23.2
+numpy==2.2.6
+matplotlib==3.11.2       # scripts/fig_error_vs_length.py
+zstandard                 # reading HPLT .jsonl.zst in scripts/k01_sestav.py

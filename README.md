@@ -87,7 +87,7 @@ measurement:
 | TRENINK (train) | 2,000 (fine-tune used the 1,708 ≤ 1,800 tokens) | 50–3,500 | training |
 | TEST_ROZSAH | 200 | 50–3,500 | in/near range |
 | TEST_MIMO | 100 | 3,500–7,000 | out of range |
-| Ada protocol (`k05_ada_protokol.py`) | 3 texts, each asked **twice** — once for tokens, once for characters — in a 2-message chat | 377–1,800 | external phrasing |
+| External protocol (`k05_ada_protokol.py`) — "Ada" is the internal name of the colleague who built it independently | 3 texts, each asked **twice** — once for tokens, once for characters — in a 2-message chat | 377–1,800 | external phrasing |
 
 (`scripts/demo.py` is a separate, smaller demo: one question per text.)
 
@@ -199,6 +199,12 @@ runs above: the competition work retrains the introspection dataset in Halo.
 
 Paths inside scripts point to the original run environment (WSL, one
 consumer GPU). They are left as-is for authenticity.
+
+**Language note:** the lab record is kept bilingually on purpose —
+`PREDIKCE.md` (predictions written *before* the run) and `VYSLEDKY.md` (the
+raw experiment log) stay in Czech as written; `RESULTS.md` is the complete
+English write-up and `SESTAVENI.md` the short dataset-construction note.
+Everything needed to understand or reproduce the work is in English.
 
 ## Data
 
