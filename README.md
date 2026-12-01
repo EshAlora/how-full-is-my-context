@@ -1,4 +1,20 @@
-# How Full Is My Context?
+# How Full Is My Context? — Measurable Introspection in Gemma 4
+
+> **Two tasks, one research question:** Can a small open model be taught to
+> faithfully report its own internal state — something we can **independently
+> measure**, unlike open-ended self-reports ("what do you feel?")?
+>
+> 1. **Experiment 1 — Own Context Length (Gemma 4 12B):** base model fails
+>    (~100 % error) despite holding the number at layer 11; 1 hour of LoRA
+>    brings spoken error to **5.7 %** (causally steerable at layer 31).
+> 2. **Experiment 2 — Own Embedding Table Geometry (Gemma 4 E4B-it):** base
+>    model fails at the output (49.0 % unseen, 42.5 % anti-semantic); LoRA on
+>    **layers 0–4 only** (layers 5–42 frozen) yields **82.0 %** on 300 unseen
+>    word pairs (`r = 0.735 / 0.564 / 0.670` on spoken cosines) and **75.5 %**
+>    on 200 strictly anti-semantic unseen pairs, with layer-by-layer probing
+>    showing the signal jumping at layer 5→6 and flowing to layer 42.
+>    See [Experiment 2 below](#experiment-2-own-embedding-table-introspection-gemma-4-e4b-it)
+>    and [`EMBEDDING_INTROSPECTION.md`](EMBEDDING_INTROSPECTION.md).
 
 > **Competition plan (Halo, Dec 1–10, Best Gemma post-train track).**
 > Gemma 4 12B already estimates its own context length to a median error of
@@ -10,13 +26,16 @@
 > 10-step Gemma-4 E4B-it LoRA run on a single rented RTX 4090.
 
 LLMs process tens of thousands of tokens, yet no model can tell you how many
-it is currently holding. Ask "how many tokens are above this question?" and
-even frontier models answer with their window size, a genre answer, or plain
-nonsense. The information, however, is inside the model — positions are
-attended to from the very first layer.
+it is currently holding — nor how close two words sit in its own embedding
+table. In both cases, the information *is* inside the model (positions from
+layer 1; raw token geometry at layers 0–2), yet decays or stays unverbalized
+before reaching the output.
 
-We asked a simple question: **can a small open model be taught to estimate
-its own context length — and does it then *count*, or *feel*?**
+We asked a simple question: **can a small open model be taught to read its
+own internal state and report it faithfully — and can we verify the mechanism
+inside the layers?**
+
+## Experiment 1: Context Length (Gemma 4 12B)
 
 ## What we did
 
@@ -76,6 +95,45 @@ multiplier — down to 0.52× at −0.3, up to 5.54× at +1.0 — while the answ
 stays coherent. A random direction of the same norm breaks the output
 entirely. The number is not a coincidence; the model reads this direction
 when producing it.
+
+## Experiment 2: Own Embedding Table Introspection (Gemma 4 E4B-it)
+
+To test whether the same "extract early internal state → carry to output"
+principle generalizes beyond context length, we asked **Gemma 4 E4B-it** a
+harder, strictly verifiable question: given two pairs of **unseen** English
+words (single tokens with a leading space), *which pair has closer vectors in
+your own `embed_tokens.weight` table — and what are their cosine closeness
+values?*
+
+Because raw embedding geometry decays within the first few layers, we attached
+LoRA **exclusively to layers 0–4** (`r=64, α=128`, ~17.2 M params), leaving
+**layers 5–42 completely frozen**, and trained with a 3-stage curriculum
+(`S1 → S2 → S3`, unique pairs, semantic & frequency parity, numeric
+biofeedback `A: <cos> B: <cos>. Answer: <letter>`). Full write-up:
+[`EMBEDDING_INTROSPECTION.md`](EMBEDDING_INTROSPECTION.md); raw preregistration
+and independent audit in `embedding_introspection/`.
+
+![Layer-by-layer linear probe accuracy across all 43 layers of Gemma 4 E4B-it](assets/embedding_layer_profile.png)
+
+- **Preregistered 300 unseen-word test (`ZKOUSKA_V3_VLASTNI.jsonl`, 0 word
+  overlap with training):** **82.0 %** accuracy (246/300, 95% CI [77.3 %,
+  85.9 %]), **0 % invalid**, and the spoken numbers directly track true
+  centered cosines in `embed_tokens.weight` (**`rhoA = 0.735`, `rhoB = 0.564`,
+  `rhoDiff = 0.670`**).
+- **200 strictly anti-semantic unseen pairs (`gem_SPORNE_NEVIDENE_200.jsonl`,
+  where 4 external models — GLM, Mistral Large, Kimi, Qwen — strongly favor the
+  *opposite* pair):** **75.5 %** accuracy (151/200, 95% CI [69.1 %, 80.9 %]),
+  **0 % invalid**, `rhoDiff = +0.517`.
+- **Layer-by-layer X-ray (layers 0 → 42, 5-fold CV Ridge probe at `Model:`):**
+  in the base model, the signal vanishes at layer 42 (**49.0 %** unseen,
+  **42.5 %** anti-semantic). With LoRA on layers 0–4 only, the signal jumps
+  immediately at **L5→L6** (69.3 % / 66.5 %), is amplified through frozen
+  layers 6–34 (peak **83.7 %** at L34), and arrives at **L42** intact
+  (**79.3 %** unseen, **73.0 %** anti-semantic).
+- **Honesty note:** an independent audit found that the V3 external-twin
+  control had an asymmetric selection filter (leaving noisy targets and 70–85 %
+  overlap with Gemma's own table), so the anti-semantic unseen test and layer
+  X-ray are the primary controls until a symmetrically fixed twin is run.
 
 ## Evaluation protocol
 
@@ -202,6 +260,9 @@ runs above: the competition work retrains the introspection dataset in Halo.
 | `results/*.json` | aggregated results for every experiment |
 | `results/lokal.jsonl` | raw model answers on the external protocol (no source texts) |
 | `data/README.md` | how to regenerate the exact dataset |
+| `EMBEDDING_INTROSPECTION.md` | Experiment 2 full write-up (English): own embedding table introspection on Gemma 4 E4B-it |
+| `assets/embedding_layer_profile.png` | layer-by-layer (0–42) linear probe signal flow figure |
+| `embedding_introspection/` | Experiment 2 scripts, evaluation JSONs, 300 unseen + 200 anti-semantic test sets, raw Czech preregistration (`PREREGISTRACE_V3.md`) and independent audit (`KONTROLA_GEMINI.md`) |
 
 Paths inside scripts point to the original run environment (WSL, one
 consumer GPU). They are left as-is for authenticity.
