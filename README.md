@@ -1,5 +1,7 @@
 # How Full Is My Context? — Measurable Introspection in Gemma 4
 
+**📄 Short article (plain language): [Can a model learn to report its own internal state?](ARTICLE.md)**
+
 > **Two tasks, one research question:** Can a small open model be taught to
 > faithfully report its own internal state — something we can **independently
 > measure**, unlike open-ended self-reports ("what do you feel?")?
