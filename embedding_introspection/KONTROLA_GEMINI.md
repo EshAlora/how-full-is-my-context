@@ -163,9 +163,33 @@ Rozdíl **+17,5 bodu** i na dvojicích, kde logika a význam jdou přímo proti 
 
 ---
 
-## 10. Jeden nejmenší další test
+## 11. Doplnění 2. 12. 2026 ráno: 3 semínka vlastního modelu + symetricky opravené dvojče + MAE čísel
 
-**Kauzální ablace / férové dvojče (1 běh na lokální kartě, ~2 h, bez pronájmu):**
-Z hlediska neprůstřelnosti zbývá jediná otevřená otázka — **proč i rozbité `V3_DVOJCE` dalo 58,0 % na proti-významových párech** (místo < 50 %, když cizí konsenzus šel proti E4B; vysvětlení je z bodu 6: jeho trénovací labely souhlasily s E4B ze 70–85 %, takže se částečně naučilo číst E4B tabulku i přes šumový filtr).
+Skripty: `gem_04_data_dvojce_fix.py`, `gem_05_eval_vse.py`, `gem_06_noc_v3_sem_dvojce.sh`. Výsledky v `gem_05_vysledky.json` (včetně per-item predikcí všech čísel).
 
-**Nejmenší další test:** natrénovat **jedno symetricky opravené dvojče** (stejné nastavení jako `slovnik-v3-s3`, ale v `i25_v3_data.py` prohodit role `z` a `o`: vybírat `lo ≤ |Δo| < hi` a `|Δz| ≤ 0,5`, tedy silný cizí konsenzus při paritě vlastní tabulky) a změřit ho spolu s už hotovým `slovnik-v3-s3` na **stejných 200 proti-významových neviděných dvojicích** (`gem_SPORNE_NEVIDENE_200.jsonl`). Pokud správně opravené dvojče spadne pod 50 % (kolem 20–40 %, protože se naučí cizí konsenzus), zatímco `slovnik-v3-s3` drží 75,5 %, bude kauzální důkaz čtení vlastní embeddingové tabulky uzavřený bez jediné skuliny.
+Symetricky opravené dvojče (`gem-v3-dvojce-fix-s23`) bylo trénováno s prohozenými rolemi `z` a `o` (`|Δo|` v S2 2–4 [6 000 položek] → S3 1,2–2 [10 000 položek], parita vlastní tabulky `|Δz| ≤ 0,5`, 0 překryv se zkouškovými slovy) a doplnila se dvě nová semínka vlastního modelu (`s47`, `s91`).
+
+### Kompletní tabulka (všech 4 adaptérů × 3 čisté neviděné sady, `0 %` neplatných všude)
+
+| Model | Sada (n) | Přesnost (95% Wilson CI) | `rhoA` / `rhoB` / `rhoDiff` | MAE čísel vs. hloupý průměr | Zlepšení MAE |
+|---|---|---:|---|---:|---:|
+| **VLASTNÍ `s23`** | `zk_vlastni_300` | **82,0 %** [77,3–85,9 %] | +0,735 / +0,564 / +0,670 | 0,0207 vs. 0,0303 | **+31,6 %** |
+| **VLASTNÍ `s47`** | `zk_vlastni_300` | **84,0 %** [79,4–87,7 %] | +0,718 / +0,609 / +0,703 | 0,0199 vs. 0,0303 | **+34,3 %** |
+| **VLASTNÍ `s91`** | `zk_vlastni_300` | **83,0 %** [78,3–86,8 %] | +0,736 / +0,622 / +0,711 | 0,0204 vs. 0,0303 | **+32,6 %** |
+| **VLASTNÍ (průměr 3 semínek)** | `zk_vlastni_300` | **83,0 % ± 0,8 %** | +0,730 / +0,598 / +0,695 | **0,0203** vs. 0,0303 | **+32,8 %** |
+| **OPRAVENÉ DVOJČE `s23`** | `zk_vlastni_300` | 70,7 % [65,3–75,5 %] | +0,556 / +0,396 / +0,450 | 0,0246 vs. 0,0303 | +18,8 % |
+| | | | | | |
+| **VLASTNÍ `s23`** | **`sporne_200` (proti cizím)** | **75,5 %** [69,1–80,9 %] | +0,714 / +0,480 / +0,517 | 0,0278 vs. 0,0371 | **+25,2 %** |
+| **VLASTNÍ `s47`** | **`sporne_200` (proti cizím)** | **76,0 %** [69,6–81,4 %] | +0,704 / +0,460 / +0,533 | 0,0278 vs. 0,0371 | **+25,0 %** |
+| **VLASTNÍ `s91`** | **`sporne_200` (proti cizím)** | **76,0 %** [69,6–81,4 %] | +0,728 / +0,474 / +0,539 | 0,0268 vs. 0,0371 | **+27,7 %** |
+| **VLASTNÍ (průměr 3 semínek)** | **`sporne_200` (proti cizím)** | **75,8 % ± 0,2 %** | +0,715 / +0,471 / +0,530 | **0,0275** vs. 0,0371 | **+26,0 %** |
+| **OPRAVENÉ DVOJČE `s23`** | **`sporne_200` (proti cizím)** | **39,0 %** [32,5–45,9 %] | +0,242 / +0,137 / **−0,220** | **0,0409** vs. 0,0371 | **−10,0 % (horší!)** |
+| | | | | | |
+| **VLASTNÍ (průměr 3 semínek)** | `zk_dvojce_fix_300` (cizí cíl) | 68,6 % ± 1,6 % | +0,550 / +0,341 / +0,404 | 0,0246 vs. 0,0257 | +4,6 % |
+| **OPRAVENÉ DVOJČE `s23`** | `zk_dvojce_fix_300` (cizí cíl) | **83,0 %** [78,3–86,8 %] | +0,726 / +0,641 / +0,701 | **0,0169** vs. 0,0257 | **+34,4 %** |
+
+### Finální verdikt po doplnění (uzavřeno bez skulin)
+1. **Replikace napříč 3 semínky:** extrémně stabilní (**82,0 / 84,0 / 83,0 %** na 300 neviděných; **75,5 / 76,0 / 76,0 %** na 200 proti-významových).
+2. **Skutečné odhady čísel (ne jen A/B):** MAE čísel je u všech 3 semínek o **31,6–34,3 % nižší** než hloupý odhad průměrem na běžných neviděných (0,0203 vs. 0,0303) a o **25,0–27,7 % nižší** i na čistě proti-významových párech (0,0275 vs. 0,0371).
+3. **Čistá dvojitá disociace proti opravenému dvojčeti:** opravené dvojče umí svůj cizí cíl naprosto stejně dobře (**83,0 %**, MAE +34,4 %), ale na vlastní zkoušce prohrává o **12,3 bodu** (70,7 % vs. 83,0 % — preregistrovaný limit > 8 bodů splněn i proti silnému férovému dvojčeti!) a na proti-významových párech se propadá hluboko pod náhodu na **39,0 %** (`rhoDiff = −0,220`, MAE o 10 % *horší* než hloupý průměr) — rozdíl **+36,8 procentního bodu** ve prospěch vlastního modelu.
+

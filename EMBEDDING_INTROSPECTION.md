@@ -31,28 +31,38 @@ Independent audit & verification: [`embedding_introspection/KONTROLA_GEMINI.md`]
 
 ![Layer-by-layer linear probe accuracy across all 43 layers of Gemma 4 E4B-it](assets/embedding_layer_profile.png)
 
-### 1. Preregistered test on 300 unseen-word pairs (`ZKOUSKA_V3_VLASTNI.jsonl`)
+### 1. Preregistered test on 300 unseen-word pairs (`ZKOUSKA_V3_VLASTNI.jsonl`) — 3 seeds + symmetrically fixed twin
 
-Evaluated with greedy decoding (`max_new_tokens=24`) and token-verified prompt (`embedding_introspection/scripts/i34_prompt.py`, including `<bos>`):
+Evaluated with greedy decoding (`max_new_tokens=24`), token-verified prompt (`i34_prompt.py`, including `<bos>`), and numeric Mean Absolute Error (**MAE**) compared against a constant-mean baseline (`gem_05_eval_vse.py`):
 
-| Model | Accuracy (n=300) | 95% Wilson CI | Share of `A` | Invalid | Numeric correlation (`rhoA` / `rhoB` / `rhoDiff`) |
-|---|---:|---|---:|---:|---|
-| Base Gemma 4 E4B-it (no LoRA, n=100) | 14.0 % (14/100) | [8.5 %, 22.1 %] | 23.0 % | 77.0 % | *(60.9 % among 23 valid)* |
-| **Own-table LoRA (`slovnik-v3-s3`)** | **82.0 %** (246/300) | **[77.3 %, 85.9 %]** | 43.3 % | **0.0 %** | **0.735 / 0.564 / 0.670** |
-| External-twin LoRA (`slovnik-v3-dvojce-s3`)* | 64.3 % (193/300) | [58.8 %, 69.5 %] | 53.7 % | 0.0 % | 0.413 / 0.450 / 0.366 |
+| Model | Accuracy (n=300) | 95% Wilson CI | Invalid | Numeric correlation (`rhoA` / `rhoB` / `rhoDiff`) | Numeric MAE vs. mean baseline (0.0303) |
+|---|---:|---|---:|---|---:|
+| Base Gemma 4 E4B-it (no LoRA, n=100) | 14.0 % (14/100) | [8.5 %, 22.1 %] | 77.0 % | *(60.9 % among 23 valid)* | — |
+| **Own-table LoRA — seed 23 (`slovnik-v3-s3`)** | **82.0 %** (246/300) | [77.3 %, 85.9 %] | **0.0 %** | +0.735 / +0.564 / +0.670 | **0.0207 (−31.6 % error)** |
+| **Own-table LoRA — seed 47 (`gem-v3-vlastni-s47-s3`)** | **84.0 %** (252/300) | [79.4 %, 87.7 %] | **0.0 %** | +0.718 / +0.609 / +0.703 | **0.0199 (−34.3 % error)** |
+| **Own-table LoRA — seed 91 (`gem-v3-vlastni-s91-s3`)** | **83.0 %** (249/300) | [78.3 %, 86.8 %] | **0.0 %** | +0.736 / +0.622 / +0.711 | **0.0204 (−32.6 % error)** |
+| **Own-table LoRA (3-seed mean ± SD)** | **83.0 % ± 0.8 %** | — | **0.0 %** | **+0.730 / +0.598 / +0.695** | **0.0203 (−32.8 % error)** |
+| **Symmetrically fixed external twin (`gem-v3-dvojce-fix-s23-s3`)** | 70.7 % (212/300) | [65.3 %, 75.5 %] | 0.0 % | +0.556 / +0.396 / +0.450 | 0.0246 (−18.8 % error) |
 
-Both preregistered criteria are cleared by wide margins (**82.0 % > 58 %**, difference **+17.7 pp > 8 pp**). Moreover, the model does not merely guess `A` or `B`: its spoken numbers for each pair individually correlate strongly with the true centered cosines in `embed_tokens.weight` (`r = 0.735` for pair A, `r = 0.564` for pair B, `r = 0.670` for `A − B`).
+Both preregistered criteria are cleared across all 3 seeds even against the **symmetrically fixed** external twin (**83.0 % > 58 %**, margin **+12.3 pp > 8 pp**). Moreover, the spoken cosine estimates beat the constant-mean baseline by **31.6–34.3 % MAE** across all three seeds.
 
-> **\*Methodological caveat on the V3 twin (found by independent audit):** In `i25_v3_data.py`, the twin dataset accidentally kept the own-table selection filter (`|Δz| ≥ 1.2–4.0`) and external-parity filter (`|Δo| ≤ 0.5`) while asking the twin to predict `oA > oB`. This simultaneously gave the twin a noisy target (`med |Δo| = 0.26–0.32`, ~6 % rounded ties) *and* left 70–85 % label agreement with Gemma's own table. The twin is therefore not a clean control. To test the anti-shortcut hypothesis directly without relying on the flawed twin, we constructed a strict adversarial test below.
+*(Note: an initial twin run `slovnik-v3-dvojce-s3` had an asymmetric filter bug in `i25_v3_data.py` that gave it noisy targets; we fixed the filter symmetrically in `gem_04_data_dvojce_fix.py` by swapping `z` and `o`: strong external consensus `|Δo|` with own-table parity `|Δz| ≤ 0.5`. On its own external-consensus test set `gem_ZKOUSKA_V3_DVOJCE_FIX.jsonl`, this fixed twin achieves **83.0 %** accuracy and **−34.4 % MAE**, proving it learned its external target equally well.)*
 
-### 2. Strict anti-semantic test: 200 adversarial unseen pairs (`gem_SPORNE_NEVIDENE_200.jsonl`)
+### 2. Strict anti-semantic test (double dissociation): 200 adversarial unseen pairs (`gem_SPORNE_NEVIDENE_200.jsonl`)
 
 We sampled 200 new pairs from the held-out word pool (**0 words seen in training**) where Gemma's own embedding table strongly favors one pair (`|Δz| ≥ 1.5`, median 1.72) while the consensus of 4 external models / semantics strongly favors the **opposite** pair (`|Δo| ≥ 1.0`, median 1.24, opposite sign), with matched frequency quartiles (≤ 0.6):
 
-| Model | Accuracy (n=200) | 95% Wilson CI | Share of `A` | Invalid | `rhoDiff` |
+| Model | Accuracy (n=200) | 95% Wilson CI | Invalid | `rhoDiff` | Numeric MAE vs. mean baseline (0.0371) |
 |---|---:|---|---:|---:|---:|
-| **Own-table LoRA (`slovnik-v3-s3`)** | **75.5 %** (151/200) | **[69.1 %, 80.9 %]** | 43.0 % | **0.0 %** | **+0.517** |
-| External-twin LoRA (`slovnik-v3-dvojce-s3`) | 58.0 % (116/200) | [51.1 %, 64.6 %] | 46.5 % | 0.0 % | +0.197 |
+| **Own-table LoRA — seed 23** | **75.5 %** (151/200) | [69.1 %, 80.9 %] | **0.0 %** | +0.517 | **0.0278 (−25.2 % error)** |
+| **Own-table LoRA — seed 47** | **76.0 %** (152/200) | [69.6 %, 81.4 %] | **0.0 %** | +0.533 | **0.0278 (−25.0 % error)** |
+| **Own-table LoRA — seed 91** | **76.0 %** (152/200) | [69.6 %, 81.4 %] | **0.0 %** | +0.539 | **0.0268 (−27.7 % error)** |
+| **Own-table LoRA (3-seed mean ± SD)** | **75.8 % ± 0.2 %** | — | **0.0 %** | **+0.530** | **0.0275 (−26.0 % error)** |
+| **Symmetrically fixed external twin** | **39.0 %** (78/200) | [32.5 %, 45.9 %] | 0.0 % | **−0.220** | **0.0409 (+10.0 % worse)** |
+
+This yields a clean **double dissociation** (**+36.8 percentage points** on anti-semantic unseen pairs: **75.8 % vs. 39.0 %**):
+- On the external-consensus test (`gem_ZKOUSKA_V3_DVOJCE_FIX.jsonl`), the fixed twin scores **83.0 %** (MAE −34.4 %) while own-table models drop to **68.6 %** (MAE −4.6 %).
+- On anti-semantic pairs where Gemma's own table contradicts external models, all 3 own-table seeds hold **75.5–76.0 %** (MAE −25.0 to −27.7 %), whereas the fixed external twin drops below chance to **39.0 %** (`rhoDiff = −0.220`, MAE 10 % *worse* than predicting the mean).
 
 Examples where `slovnik-v3-s3` overrides semantics and external models to match its own embedding table on unseen words:
 - `A: artwork / discomfort` vs `B: switched / incurred` (`Δo = +1.87` favors A, `Δz = −1.81` favors B; ground truth `A: -0.01 B: 0.06. Answer: B`) → model: **`A: -0.03 B: 0.03. Answer: B`**
@@ -84,5 +94,5 @@ The same audit also caught two data bugs in earlier runs — an unaligned `ids` 
 
 ## Limitations & Next Step
 
-- **Single model & single seed** (Gemma 4 E4B-it), English single-token words with a leading space, fixed prompt format.
-- **Next minimal test:** train one symmetrically fixed external-twin adapter (swapping `z` and `o` in `i25_v3_data.py`: `lo ≤ |Δo| < hi`, `|Δz| ≤ 0.5`) and evaluate both adapters on `gem_SPORNE_NEVIDENE_200.jsonl` — a clean twin should drop below 50 % while `slovnik-v3-s3` holds 75.5 %.
+- **Single model family** (Gemma 4 E4B-it, replicated across 3 independent seeds: 23, 47, 91), English single-token words with a leading space, fixed prompt format.
+- **Next step:** test whether the same early-layer LoRA mechanism transfers to larger models (e.g. Gemma 4 12B) or non-Gemma architectures.

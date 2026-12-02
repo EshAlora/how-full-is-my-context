@@ -7,12 +7,15 @@
 > 1. **Experiment 1 — Own Context Length (Gemma 4 12B):** base model fails
 >    (~100 % error) despite holding the number at layer 11; 1 hour of LoRA
 >    brings spoken error to **5.7 %** (causally steerable at layer 31).
-> 2. **Experiment 2 — Own Embedding Table Geometry (Gemma 4 E4B-it):** base
->    model fails at the output (49.0 % unseen, 42.5 % anti-semantic); LoRA on
->    **layers 0–4 only** (layers 5–42 frozen) yields **82.0 %** on 300 unseen
->    word pairs (`r = 0.735 / 0.564 / 0.670` on spoken cosines) and **75.5 %**
->    on 200 strictly anti-semantic unseen pairs, with layer-by-layer probing
->    showing the signal jumping at layer 5→6 and flowing to layer 42.
+> 2. **Experiment 2 — Own Embedding Table Geometry (Gemma 4 E4B-it, 3 seeds):**
+>    base model fails at the output (49.0 % unseen, 42.5 % anti-semantic); LoRA
+>    on **layers 0–4 only** (layers 5–42 frozen) yields **83.0 % ± 0.8 %** across
+>    3 seeds (82.0 / 84.0 / 83.0 %) on 300 unseen word pairs (numeric MAE
+>    **−32.8 %** vs. mean baseline) and **75.8 % ± 0.2 %** on 200 strictly
+>    anti-semantic unseen pairs — where a symmetrically trained external-model
+>    twin drops to **39.0 %** (`r = −0.220`, clean double dissociation of
+>    **+36.8 pp**). Layer-by-layer probing shows the signal jumping at layer
+>    5→6 and flowing to layer 42.
 >    See [Experiment 2 below](#experiment-2-own-embedding-table-introspection-gemma-4-e4b-it)
 >    and [`EMBEDDING_INTROSPECTION.md`](EMBEDDING_INTROSPECTION.md).
 
@@ -116,24 +119,24 @@ and independent audit in `embedding_introspection/`.
 ![Layer-by-layer linear probe accuracy across all 43 layers of Gemma 4 E4B-it](assets/embedding_layer_profile.png)
 
 - **Preregistered 300 unseen-word test (`ZKOUSKA_V3_VLASTNI.jsonl`, 0 word
-  overlap with training):** **82.0 %** accuracy (246/300, 95% CI [77.3 %,
-  85.9 %]), **0 % invalid**, and the spoken numbers directly track true
-  centered cosines in `embed_tokens.weight` (**`rhoA = 0.735`, `rhoB = 0.564`,
-  `rhoDiff = 0.670`**).
+  overlap with training, 3 seeds):** **83.0 % ± 0.8 %** (seeds 23/47/91:
+  **82.0 / 84.0 / 83.0 %**, **0 % invalid**), numeric MAE **0.0203 vs. 0.0303**
+  mean baseline (**−32.8 % error**, `rhoDiff = 0.670–0.711`). A symmetrically
+  trained external-model twin scores **70.7 %** (+12.3 pp margin > preregistered
+  8 pp threshold) while scoring **83.0 %** on its own external-consensus test.
 - **200 strictly anti-semantic unseen pairs (`gem_SPORNE_NEVIDENE_200.jsonl`,
   where 4 external models — GLM, Mistral Large, Kimi, Qwen — strongly favor the
-  *opposite* pair):** **75.5 %** accuracy (151/200, 95% CI [69.1 %, 80.9 %]),
-  **0 % invalid**, `rhoDiff = +0.517`.
+  *opposite* pair):** **75.8 % ± 0.2 %** across 3 seeds (**75.5 / 76.0 / 76.0 %**,
+  MAE **−26.0 %** vs. mean baseline, `rhoDiff = +0.517 to +0.539`), while the
+  symmetrically fixed external twin drops below chance to **39.0 %**
+  (`rhoDiff = −0.220`, MAE +10.0 % *worse* than mean) — a **+36.8 pp** double
+  dissociation.
 - **Layer-by-layer X-ray (layers 0 → 42, 5-fold CV Ridge probe at `Model:`):**
   in the base model, the signal vanishes at layer 42 (**49.0 %** unseen,
   **42.5 %** anti-semantic). With LoRA on layers 0–4 only, the signal jumps
   immediately at **L5→L6** (69.3 % / 66.5 %), is amplified through frozen
   layers 6–34 (peak **83.7 %** at L34), and arrives at **L42** intact
   (**79.3 %** unseen, **73.0 %** anti-semantic).
-- **Honesty note:** an independent audit found that the V3 external-twin
-  control had an asymmetric selection filter (leaving noisy targets and 70–85 %
-  overlap with Gemma's own table), so the anti-semantic unseen test and layer
-  X-ray are the primary controls until a symmetrically fixed twin is run.
 
 ## Evaluation protocol
 
