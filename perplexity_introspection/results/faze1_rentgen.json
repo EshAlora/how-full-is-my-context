@@ -1,0 +1,599 @@
+{
+  "n_texts": 750,
+  "by_source": {
+    "gemma_t08": {
+      "n": 150,
+      "nll_gemma": 2.019,
+      "nll_qwen": 2.914,
+      "delta": -0.895
+    },
+    "gemma_t14": {
+      "n": 150,
+      "nll_gemma": 2.953,
+      "nll_qwen": 3.853,
+      "delta": -0.9
+    },
+    "qwen": {
+      "n": 150,
+      "nll_gemma": 2.99,
+      "nll_qwen": 2.47,
+      "delta": 0.519
+    },
+    "slavne_zname": {
+      "n": 150,
+      "nll_gemma": 1.291,
+      "nll_qwen": 2.22,
+      "delta": -0.929
+    },
+    "human": {
+      "n": 150,
+      "nll_gemma": 2.942,
+      "nll_qwen": 3.817,
+      "delta": -0.875
+    }
+  },
+  "zero_shot_scale": {
+    "zs_mean": 2.265,
+    "zs_std": 0.314,
+    "corr_zs_vs_nll_gemma": 0.3772,
+    "corr_zs_vs_nll_qwen": 0.1198,
+    "corr_zs_vs_delta": 0.2633
+  },
+  "zero_shot_word": {
+    "n": 100,
+    "hit_gemma_top1": 1,
+    "hit_gemma_top3": 1,
+    "hit_qwen_top1": 0,
+    "hit_qwen_top3": 1,
+    "ukazky": [
+      {
+        "zdroj": "gemma_t08",
+        "rekla": "b>\"zamlženo\"</b",
+        "top3_gemma": [
+          "okna",
+          "udělal",
+          "kterého"
+        ],
+        "top3_qwen": [
+          "zamlženo",
+          "nabízela",
+          "udělal"
+        ]
+      },
+      {
+        "zdroj": "gemma_t08",
+        "rekla": "b>vlak</b",
+        "top3_gemma": [
+          "stál",
+          "vlak",
+          "svitav"
+        ],
+        "top3_qwen": [
+          "stál",
+          "vlak",
+          "moderní"
+        ]
+      },
+      {
+        "zdroj": "gemma_t08",
+        "rekla": "b>\"ale\"</b",
+        "top3_gemma": [
+          "ale",
+          "fotit",
+          "řece"
+        ],
+        "top3_qwen": [
+          "ale",
+          "fotit",
+          "mám"
+        ]
+      },
+      {
+        "zdroj": "gemma_t08",
+        "rekla": "________________________________________________________________________________________________________________________________________________________________",
+        "top3_gemma": [
+          "pekárně",
+          "jičínské",
+          "rohu"
+        ],
+        "top3_qwen": [
+          "dana",
+          "historii",
+          "pekárně"
+        ]
+      },
+      {
+        "zdroj": "gemma_t08",
+        "rekla": "strong>reportér</strong",
+        "top3_gemma": [
+          "úterý",
+          "toho",
+          "černíka"
+        ],
+        "top3_qwen": [
+          "spartou",
+          "reportér",
+          "zápase"
+        ]
+      },
+      {
+        "zdroj": "gemma_t08",
+        "rekla": "strong>kůlna</strong",
+        "top3_gemma": [
+          "babičky",
+          "jako",
+          "kování"
+        ],
+        "top3_qwen": [
+          "babičky",
+          "podhodnocená",
+          "okapy"
+        ]
+      },
+      {
+        "zdroj": "gemma_t08",
+        "rekla": "b>vítr</b",
+        "top3_gemma": [
+          "zatáhlo",
+          "vítr",
+          "musím"
+        ],
+        "top3_qwen": [
+          "foukat",
+          "vítr",
+          "naštěstí"
+        ]
+      },
+      {
+        "zdroj": "gemma_t08",
+        "rekla": "b>pěšina</b",
+        "top3_gemma": [
+          "vede",
+          "celodřevěná",
+          "okolí"
+        ],
+        "top3_qwen": [
+          "vede",
+          "rozhledně",
+          "vrcholu"
+        ]
+      },
+      {
+        "zdroj": "gemma_t08",
+        "rekla": "b>\"mamka\"</b",
+        "top3_gemma": [
+          "rozbila",
+          "kudy",
+          "lampa"
+        ],
+        "top3_qwen": [
+          "zachránit",
+          "mamka",
+          "vyrobit"
+        ]
+      },
+      {
+        "zdroj": "gemma_t08",
+        "rekla": "________________________________________________________________________________________________________________________________________________________________",
+        "top3_gemma": [
+          "prodávali",
+          "domácí",
+          "jogurty"
+        ],
+        "top3_qwen": [
+          "prodávali",
+          "domácí",
+          "nákupní"
+        ]
+      }
+    ]
+  },
+  "best_layer_nll_gemma": {
+    "vrstva": 22,
+    "r2_nll_gemma": 0.8292,
+    "r2_nll_qwen": 0.7347,
+    "r2_delta": 0.4767,
+    "r_delta": 0.7104,
+    "r2_max_word_gemma": 0.2512,
+    "corr_probe_delta_vs_zs": 0.308
+  },
+  "best_layer_delta": {
+    "vrstva": 40,
+    "r2_nll_gemma": 0.8062,
+    "r2_nll_qwen": 0.7265,
+    "r2_delta": 0.5337,
+    "r_delta": 0.7372,
+    "r2_max_word_gemma": 0.3838,
+    "corr_probe_delta_vs_zs": 0.3237
+  },
+  "layers": [
+    {
+      "vrstva": 0,
+      "r2_nll_gemma": -0.0028,
+      "r2_nll_qwen": -0.0013,
+      "r2_delta": -0.0023,
+      "r_delta": -0.0645,
+      "r2_max_word_gemma": -0.0041,
+      "corr_probe_delta_vs_zs": -0.0805
+    },
+    {
+      "vrstva": 1,
+      "r2_nll_gemma": 0.4955,
+      "r2_nll_qwen": 0.513,
+      "r2_delta": 0.3211,
+      "r_delta": 0.6003,
+      "r2_max_word_gemma": 0.2623,
+      "corr_probe_delta_vs_zs": 0.3079
+    },
+    {
+      "vrstva": 2,
+      "r2_nll_gemma": 0.5489,
+      "r2_nll_qwen": 0.6314,
+      "r2_delta": 0.4252,
+      "r_delta": 0.6651,
+      "r2_max_word_gemma": 0.3311,
+      "corr_probe_delta_vs_zs": 0.253
+    },
+    {
+      "vrstva": 3,
+      "r2_nll_gemma": 0.6339,
+      "r2_nll_qwen": 0.683,
+      "r2_delta": 0.4398,
+      "r_delta": 0.6772,
+      "r2_max_word_gemma": 0.3024,
+      "corr_probe_delta_vs_zs": 0.2499
+    },
+    {
+      "vrstva": 4,
+      "r2_nll_gemma": 0.6657,
+      "r2_nll_qwen": 0.7472,
+      "r2_delta": 0.4315,
+      "r_delta": 0.6752,
+      "r2_max_word_gemma": 0.325,
+      "corr_probe_delta_vs_zs": 0.2223
+    },
+    {
+      "vrstva": 5,
+      "r2_nll_gemma": 0.706,
+      "r2_nll_qwen": 0.7915,
+      "r2_delta": 0.4848,
+      "r_delta": 0.7091,
+      "r2_max_word_gemma": 0.3258,
+      "corr_probe_delta_vs_zs": 0.2598
+    },
+    {
+      "vrstva": 6,
+      "r2_nll_gemma": 0.7324,
+      "r2_nll_qwen": 0.7909,
+      "r2_delta": 0.4886,
+      "r_delta": 0.7117,
+      "r2_max_word_gemma": 0.3199,
+      "corr_probe_delta_vs_zs": 0.2618
+    },
+    {
+      "vrstva": 7,
+      "r2_nll_gemma": 0.7142,
+      "r2_nll_qwen": 0.7963,
+      "r2_delta": 0.4256,
+      "r_delta": 0.6758,
+      "r2_max_word_gemma": 0.3421,
+      "corr_probe_delta_vs_zs": 0.2625
+    },
+    {
+      "vrstva": 8,
+      "r2_nll_gemma": 0.7536,
+      "r2_nll_qwen": 0.7987,
+      "r2_delta": 0.4944,
+      "r_delta": 0.7149,
+      "r2_max_word_gemma": 0.3371,
+      "corr_probe_delta_vs_zs": 0.2435
+    },
+    {
+      "vrstva": 9,
+      "r2_nll_gemma": 0.7507,
+      "r2_nll_qwen": 0.7815,
+      "r2_delta": 0.4556,
+      "r_delta": 0.691,
+      "r2_max_word_gemma": 0.3335,
+      "corr_probe_delta_vs_zs": 0.2818
+    },
+    {
+      "vrstva": 10,
+      "r2_nll_gemma": 0.7463,
+      "r2_nll_qwen": 0.7883,
+      "r2_delta": 0.4916,
+      "r_delta": 0.7106,
+      "r2_max_word_gemma": 0.3131,
+      "corr_probe_delta_vs_zs": 0.275
+    },
+    {
+      "vrstva": 11,
+      "r2_nll_gemma": 0.7589,
+      "r2_nll_qwen": 0.786,
+      "r2_delta": 0.4729,
+      "r_delta": 0.7009,
+      "r2_max_word_gemma": 0.3469,
+      "corr_probe_delta_vs_zs": 0.2347
+    },
+    {
+      "vrstva": 12,
+      "r2_nll_gemma": 0.8271,
+      "r2_nll_qwen": 0.7954,
+      "r2_delta": 0.5018,
+      "r_delta": 0.7201,
+      "r2_max_word_gemma": 0.3685,
+      "corr_probe_delta_vs_zs": 0.2812
+    },
+    {
+      "vrstva": 13,
+      "r2_nll_gemma": 0.8248,
+      "r2_nll_qwen": 0.797,
+      "r2_delta": 0.5102,
+      "r_delta": 0.7226,
+      "r2_max_word_gemma": 0.3618,
+      "corr_probe_delta_vs_zs": 0.2914
+    },
+    {
+      "vrstva": 14,
+      "r2_nll_gemma": 0.8223,
+      "r2_nll_qwen": 0.7789,
+      "r2_delta": 0.5238,
+      "r_delta": 0.7327,
+      "r2_max_word_gemma": 0.3254,
+      "corr_probe_delta_vs_zs": 0.3092
+    },
+    {
+      "vrstva": 15,
+      "r2_nll_gemma": 0.8221,
+      "r2_nll_qwen": 0.7639,
+      "r2_delta": 0.4881,
+      "r_delta": 0.7124,
+      "r2_max_word_gemma": 0.3345,
+      "corr_probe_delta_vs_zs": 0.2977
+    },
+    {
+      "vrstva": 16,
+      "r2_nll_gemma": 0.8159,
+      "r2_nll_qwen": 0.7541,
+      "r2_delta": 0.4742,
+      "r_delta": 0.7038,
+      "r2_max_word_gemma": 0.3147,
+      "corr_probe_delta_vs_zs": 0.3132
+    },
+    {
+      "vrstva": 17,
+      "r2_nll_gemma": 0.8027,
+      "r2_nll_qwen": 0.759,
+      "r2_delta": 0.4897,
+      "r_delta": 0.7133,
+      "r2_max_word_gemma": 0.2828,
+      "corr_probe_delta_vs_zs": 0.3176
+    },
+    {
+      "vrstva": 18,
+      "r2_nll_gemma": 0.8054,
+      "r2_nll_qwen": 0.737,
+      "r2_delta": 0.463,
+      "r_delta": 0.7001,
+      "r2_max_word_gemma": 0.2686,
+      "corr_probe_delta_vs_zs": 0.3062
+    },
+    {
+      "vrstva": 19,
+      "r2_nll_gemma": 0.7945,
+      "r2_nll_qwen": 0.7283,
+      "r2_delta": 0.4741,
+      "r_delta": 0.7046,
+      "r2_max_word_gemma": 0.2887,
+      "corr_probe_delta_vs_zs": 0.3047
+    },
+    {
+      "vrstva": 20,
+      "r2_nll_gemma": 0.8025,
+      "r2_nll_qwen": 0.7118,
+      "r2_delta": 0.4467,
+      "r_delta": 0.6931,
+      "r2_max_word_gemma": 0.2871,
+      "corr_probe_delta_vs_zs": 0.3008
+    },
+    {
+      "vrstva": 21,
+      "r2_nll_gemma": 0.8025,
+      "r2_nll_qwen": 0.7142,
+      "r2_delta": 0.4592,
+      "r_delta": 0.6971,
+      "r2_max_word_gemma": 0.2884,
+      "corr_probe_delta_vs_zs": 0.2851
+    },
+    {
+      "vrstva": 22,
+      "r2_nll_gemma": 0.8292,
+      "r2_nll_qwen": 0.7347,
+      "r2_delta": 0.4767,
+      "r_delta": 0.7104,
+      "r2_max_word_gemma": 0.2512,
+      "corr_probe_delta_vs_zs": 0.308
+    },
+    {
+      "vrstva": 23,
+      "r2_nll_gemma": 0.8224,
+      "r2_nll_qwen": 0.7363,
+      "r2_delta": 0.5128,
+      "r_delta": 0.7296,
+      "r2_max_word_gemma": 0.2586,
+      "corr_probe_delta_vs_zs": 0.3087
+    },
+    {
+      "vrstva": 24,
+      "r2_nll_gemma": 0.8252,
+      "r2_nll_qwen": 0.6884,
+      "r2_delta": 0.5224,
+      "r_delta": 0.7331,
+      "r2_max_word_gemma": 0.3266,
+      "corr_probe_delta_vs_zs": 0.3077
+    },
+    {
+      "vrstva": 25,
+      "r2_nll_gemma": 0.8186,
+      "r2_nll_qwen": 0.6859,
+      "r2_delta": 0.5003,
+      "r_delta": 0.7224,
+      "r2_max_word_gemma": 0.3058,
+      "corr_probe_delta_vs_zs": 0.3053
+    },
+    {
+      "vrstva": 26,
+      "r2_nll_gemma": 0.8126,
+      "r2_nll_qwen": 0.6866,
+      "r2_delta": 0.4977,
+      "r_delta": 0.7174,
+      "r2_max_word_gemma": 0.3217,
+      "corr_probe_delta_vs_zs": 0.32
+    },
+    {
+      "vrstva": 27,
+      "r2_nll_gemma": 0.8002,
+      "r2_nll_qwen": 0.6877,
+      "r2_delta": 0.478,
+      "r_delta": 0.7069,
+      "r2_max_word_gemma": 0.3085,
+      "corr_probe_delta_vs_zs": 0.3208
+    },
+    {
+      "vrstva": 28,
+      "r2_nll_gemma": 0.8008,
+      "r2_nll_qwen": 0.6863,
+      "r2_delta": 0.4837,
+      "r_delta": 0.7078,
+      "r2_max_word_gemma": 0.3192,
+      "corr_probe_delta_vs_zs": 0.3155
+    },
+    {
+      "vrstva": 29,
+      "r2_nll_gemma": 0.8029,
+      "r2_nll_qwen": 0.6905,
+      "r2_delta": 0.4985,
+      "r_delta": 0.7154,
+      "r2_max_word_gemma": 0.3169,
+      "corr_probe_delta_vs_zs": 0.3155
+    },
+    {
+      "vrstva": 30,
+      "r2_nll_gemma": 0.8092,
+      "r2_nll_qwen": 0.715,
+      "r2_delta": 0.5162,
+      "r_delta": 0.7254,
+      "r2_max_word_gemma": 0.2995,
+      "corr_probe_delta_vs_zs": 0.3264
+    },
+    {
+      "vrstva": 31,
+      "r2_nll_gemma": 0.796,
+      "r2_nll_qwen": 0.6958,
+      "r2_delta": 0.5167,
+      "r_delta": 0.7272,
+      "r2_max_word_gemma": 0.3343,
+      "corr_probe_delta_vs_zs": 0.3237
+    },
+    {
+      "vrstva": 32,
+      "r2_nll_gemma": 0.7921,
+      "r2_nll_qwen": 0.7107,
+      "r2_delta": 0.52,
+      "r_delta": 0.7291,
+      "r2_max_word_gemma": 0.328,
+      "corr_probe_delta_vs_zs": 0.3107
+    },
+    {
+      "vrstva": 33,
+      "r2_nll_gemma": 0.797,
+      "r2_nll_qwen": 0.7102,
+      "r2_delta": 0.5088,
+      "r_delta": 0.722,
+      "r2_max_word_gemma": 0.3239,
+      "corr_probe_delta_vs_zs": 0.3199
+    },
+    {
+      "vrstva": 34,
+      "r2_nll_gemma": 0.8034,
+      "r2_nll_qwen": 0.7055,
+      "r2_delta": 0.5109,
+      "r_delta": 0.7216,
+      "r2_max_word_gemma": 0.3365,
+      "corr_probe_delta_vs_zs": 0.3229
+    },
+    {
+      "vrstva": 35,
+      "r2_nll_gemma": 0.8043,
+      "r2_nll_qwen": 0.7071,
+      "r2_delta": 0.5031,
+      "r_delta": 0.7154,
+      "r2_max_word_gemma": 0.3113,
+      "corr_probe_delta_vs_zs": 0.3399
+    },
+    {
+      "vrstva": 36,
+      "r2_nll_gemma": 0.8054,
+      "r2_nll_qwen": 0.71,
+      "r2_delta": 0.4941,
+      "r_delta": 0.7152,
+      "r2_max_word_gemma": 0.3154,
+      "corr_probe_delta_vs_zs": 0.3247
+    },
+    {
+      "vrstva": 37,
+      "r2_nll_gemma": 0.8044,
+      "r2_nll_qwen": 0.7191,
+      "r2_delta": 0.5058,
+      "r_delta": 0.7208,
+      "r2_max_word_gemma": 0.3207,
+      "corr_probe_delta_vs_zs": 0.3253
+    },
+    {
+      "vrstva": 38,
+      "r2_nll_gemma": 0.81,
+      "r2_nll_qwen": 0.716,
+      "r2_delta": 0.516,
+      "r_delta": 0.7259,
+      "r2_max_word_gemma": 0.3477,
+      "corr_probe_delta_vs_zs": 0.325
+    },
+    {
+      "vrstva": 39,
+      "r2_nll_gemma": 0.8005,
+      "r2_nll_qwen": 0.7117,
+      "r2_delta": 0.4963,
+      "r_delta": 0.7142,
+      "r2_max_word_gemma": 0.378,
+      "corr_probe_delta_vs_zs": 0.3248
+    },
+    {
+      "vrstva": 40,
+      "r2_nll_gemma": 0.8062,
+      "r2_nll_qwen": 0.7265,
+      "r2_delta": 0.5337,
+      "r_delta": 0.7372,
+      "r2_max_word_gemma": 0.3838,
+      "corr_probe_delta_vs_zs": 0.3237
+    },
+    {
+      "vrstva": 41,
+      "r2_nll_gemma": 0.798,
+      "r2_nll_qwen": 0.7141,
+      "r2_delta": 0.5073,
+      "r_delta": 0.7225,
+      "r2_max_word_gemma": 0.4547,
+      "corr_probe_delta_vs_zs": 0.3191
+    },
+    {
+      "vrstva": 42,
+      "r2_nll_gemma": 0.7638,
+      "r2_nll_qwen": 0.686,
+      "r2_delta": 0.4929,
+      "r_delta": 0.7179,
+      "r2_max_word_gemma": 0.4236,
+      "corr_probe_delta_vs_zs": 0.331
+    }
+  ],
+  "total_min": 23.5
+}

@@ -2,7 +2,7 @@
 
 **📄 Short article (plain language): [Can a model learn to report its own internal state?](ARTICLE.md)**
 
-> **Two tasks, one research question:** Can a small open model be taught to
+> **Three tasks, one research question:** Can a small open model be taught to
 > faithfully report its own internal state — something we can **independently
 > measure**, unlike open-ended self-reports ("what do you feel?")?
 >
@@ -20,6 +20,18 @@
 >    5→6 and flowing to layer 42.
 >    See [Experiment 2 below](#experiment-2-own-embedding-table-introspection-gemma-4-e4b-it)
 >    and [`EMBEDDING_INTROSPECTION.md`](EMBEDDING_INTROSPECTION.md).
+> 3. **Experiment 3 — Own Perplexity & Most Surprising Word (Gemma 4 E4B vs. Qwen 3.5 2B):**
+>    across 750 texts in 5 controlled groups (own normal `T=0.8`, own high `T=1.4`,
+>    Qwen, famous/boilerplate, human), untrained Gemma already carries a strong
+>    privileged signal at layers 12–42 (**`R²(own) = 0.827`**, **`R²(Δ) = 0.534`** at L40,
+>    zero-shot `r = +0.377` vs. `+0.120` for Qwen). After 10 min of LoRA, the
+>    **own-perplexity adapter** reaches **`r = +0.777`** on 200 unseen texts and
+>    identifies the **single highest-NLL word in 53.0 % Top-1 / 67.0 % Top-3**
+>    (out of ~40 words), whereas an identical **external-twin LoRA** trained on
+>    Qwen's NLL stalls at **`r = +0.136`** and **23.0 % Top-1 / 40.0 % Top-3**
+>    (**+0.641 r** / **+30.0 pp** privileged-access gap).
+>    See [Experiment 3 below](#experiment-3-own-perplexity--surprise-introspection-gemma-4-e4b)
+>    and [`PERPLEXITY_INTROSPECTION.md`](PERPLEXITY_INTROSPECTION.md).
 
 > **Competition plan (Halo, Dec 1–10, Best Gemma post-train track).**
 > Gemma 4 12B already estimates its own context length to a median error of
@@ -139,6 +151,35 @@ and independent audit in `embedding_introspection/`.
   immediately at **L5→L6** (69.3 % / 66.5 %), is amplified through frozen
   layers 6–34 (peak **83.7 %** at L34), and arrives at **L42** intact
   (**79.3 %** unseen, **73.0 %** anti-semantic).
+
+## Experiment 3: Own Perplexity & Surprise Introspection (Gemma 4 E4B)
+
+Can a model also report its **live token-level surprise (perplexity)** — both as
+an overall `1–5` score and by naming **the single word that surprised it most**
+— rather than just guessing generic text readability? Full write-up:
+[`PERPLEXITY_INTROSPECTION.md`](PERPLEXITY_INTROSPECTION.md); scripts, 750-text
+benchmark, and raw JSONs in `perplexity_introspection/`.
+
+![Layer-by-layer perplexity probe R² across all 43 layers of untrained Gemma 4 E4B](assets/perplexity_layer_profile.png)
+
+- **5-group anti-shortcut benchmark (`texty_5skupin_750.jsonl`):** separates
+  "famous/boilerplate" (`NLL 1.291`), own normal text (`T=0.8`, `2.019`), own
+  high-temperature text (`T=1.4`, `2.953`), natural Czech (`2.942`), and
+  external `Qwen 3.5 2B` (`2.990`, the only group with positive `Δ = +0.519`).
+- **Untrained base model X-ray (all 43 layers):** zero-shot ratings already
+  correlate **3.1×** better with own perplexity (`r = +0.377`) than Qwen's
+  (`r = +0.120`). Ridge probes reveal a strong privileged signal across layers
+  12–42 (**`R²(own) = 0.827`** at L12, **`R²(Δ) = 0.534`** at L40,
+  **`R²(max_word) = 0.424`** at L42).
+- **Spoken introspection (`vlastni` vs. `dvojce` LoRA on 200 unseen texts):**
+  - **Overall surprise (`1–5`):** own-perplexity LoRA achieves **`r = +0.777`**
+    (`MAE = 0.948`), whereas an identical twin trained on Qwen's NLL stalls at
+    **`r = +0.136`** (`MAE = 1.225`) — a **+0.641** privileged-access gap.
+  - **Most surprising word (100 unseen texts, ~40 words each):** own LoRA hits
+    **53.0 % Top-1 / 67.0 % Top-3** vs. **23.0 % / 40.0 %** for the external
+    twin (**+30.0 pp**).
+  - **Honest negative:** on 100 two-passage A/B disagreement pairs (trained on
+    only 150 pairs), both adapters stayed near chance (`44 %` / `56 %`).
 
 ## Evaluation protocol
 
@@ -268,6 +309,9 @@ runs above: the competition work retrains the introspection dataset in Halo.
 | `EMBEDDING_INTROSPECTION.md` | Experiment 2 full write-up (English): own embedding table introspection on Gemma 4 E4B-it |
 | `assets/embedding_layer_profile.png` | layer-by-layer (0–42) linear probe signal flow figure |
 | `embedding_introspection/` | Experiment 2 scripts, evaluation JSONs, 300 unseen + 200 anti-semantic test sets, raw Czech preregistration (`PREREGISTRACE_V3.md`) and independent audit (`KONTROLA_GEMINI.md`) |
+| `PERPLEXITY_INTROSPECTION.md` | Experiment 3 full write-up (English): own perplexity & most-surprising-word introspection on Gemma 4 E4B vs. Qwen 3.5 2B |
+| `assets/perplexity_layer_profile.png` | layer-by-layer (0–42) perplexity & privileged-gap `Δ` Ridge probe figure |
+| `perplexity_introspection/` | Experiment 3 scripts (`p01`, `p02`, figure generator), 5-group 750-text dataset, and Phase 1 / Phase 2 JSON results |
 
 Paths inside scripts point to the original run environment (WSL, one
 consumer GPU). They are left as-is for authenticity.

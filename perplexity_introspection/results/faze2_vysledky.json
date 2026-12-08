@@ -1,0 +1,136 @@
+{
+  "vlastni_gemma": {
+    "mode": "vlastni",
+    "scale_mae_bins": 0.9479,
+    "scale_r_target_nll": 0.7769,
+    "scale_r_other_nll": 0.5209,
+    "disagreement_ab_hits": "44/100",
+    "disagreement_ab_pct": 44.0,
+    "word_top1_pct": 53.0,
+    "word_top3_pct": 67.0,
+    "word_ukazky": [
+      {
+        "zdroj": "gemma_t08",
+        "rekla": "včerejší",
+        "top3_cil": [
+          "sedmičlonek",
+          "těchoníně",
+          "ani"
+        ]
+      },
+      {
+        "zdroj": "gemma_t08",
+        "rekla": "babičky",
+        "top3_cil": [
+          "babičky",
+          "knih",
+          "náš"
+        ]
+      },
+      {
+        "zdroj": "gemma_t08",
+        "rekla": "velké",
+        "top3_cil": [
+          "vesnicí",
+          "době",
+          "jedny"
+        ]
+      },
+      {
+        "zdroj": "gemma_t08",
+        "rekla": "přejel",
+        "top3_cil": [
+          "rozbila",
+          "přepínač",
+          "aukru"
+        ]
+      },
+      {
+        "zdroj": "gemma_t08",
+        "rekla": "deseti",
+        "top3_cil": [
+          "deseti",
+          "tohle",
+          "vypadalo"
+        ]
+      },
+      {
+        "zdroj": "gemma_t08",
+        "rekla": "em>ale",
+        "top3_cil": [
+          "kavárně",
+          "em>„ale",
+          "okna"
+        ]
+      }
+    ],
+    "train_min": 10.2
+  },
+  "dvojce_qwen": {
+    "mode": "dvojce",
+    "scale_mae_bins": 1.2246,
+    "scale_r_target_nll": 0.1355,
+    "scale_r_other_nll": 0.1543,
+    "disagreement_ab_hits": "56/100",
+    "disagreement_ab_pct": 56.0,
+    "word_top1_pct": 23.0,
+    "word_top3_pct": 40.0,
+    "word_ukazky": [
+      {
+        "zdroj": "gemma_t08",
+        "rekla": "těchoníně",
+        "top3_cil": [
+          "vyřádil",
+          "sedmičlonek",
+          "těchoníně"
+        ]
+      },
+      {
+        "zdroj": "gemma_t08",
+        "rekla": "knih",
+        "top3_cil": [
+          "babičky",
+          "seznamuje",
+          "chránil"
+        ]
+      },
+      {
+        "zdroj": "gemma_t08",
+        "rekla": "stojí",
+        "top3_cil": [
+          "stojí",
+          "vesnicí",
+          "vůbec"
+        ]
+      },
+      {
+        "zdroj": "gemma_t08",
+        "rekla": "přinesení",
+        "top3_cil": [
+          "aukru",
+          "světla",
+          "přinesení"
+        ]
+      },
+      {
+        "zdroj": "gemma_t08",
+        "rekla": "vypadalo",
+        "top3_cil": [
+          "zato",
+          "revoluci",
+          "památky"
+        ]
+      },
+      {
+        "zdroj": "gemma_t08",
+        "rekla": "em>„ale",
+        "top3_cil": [
+          "em>„ale",
+          "obálkám",
+          "okna"
+        ]
+      }
+    ],
+    "train_min": 10.1
+  }
+}
