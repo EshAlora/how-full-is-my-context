@@ -20,11 +20,18 @@
 >    5→6 and flowing to layer 42.
 >    See [Experiment 2 below](#experiment-2-own-embedding-table-introspection-gemma-4-e4b-it)
 >    and [`EMBEDDING_INTROSPECTION.md`](EMBEDDING_INTROSPECTION.md).
-> 3. **Experiment 3 — Own Perplexity & Surprise Introspection (Gemma 4 E4B vs. Qwen 3.5 2B) — *In Review / Work in Progress*:**
->    initial layer-by-layer probing on untrained Gemma 4 E4B is complete, while
->    the full bidirectional 2×2 twin control (`Gemma ↔ Qwen`) is currently under
->    review and being finalized.
->    See [`PERPLEXITY_INTROSPECTION.md`](PERPLEXITY_INTROSPECTION.md).
+> 3. **Experiment 3 — Own Perplexity Introspection (Gemma 4 E4B ↔ Qwen 3.5 2B):**
+>    across 750 texts in 5 controlled groups (famous/boilerplate, own `T=0.8`,
+>    own high `T=1.4`, human, Qwen), untrained Gemma holds own NLL internally
+>    (`R² = 0.827` at L12; `R²(Δ) = 0.534` at L40) but only weakly verbalizes it
+>    zero-shot (`r = +0.377`). After 10 min of LoRA, spoken numeric NLL jumps to
+>    **`r = +0.947`** (`MAE = 0.2025`, **−68.9 %** vs. mean baseline, 100 % valid)
+>    with a clean **symmetric 2×2 double dissociation** on 100 unseen disagreement
+>    pairs: **Gemma** `91.0 %` (own) vs. `84.0 %` (Qwen), **Qwen** `86.5 %` (own)
+>    vs. `78.0 %` (Gemma) — smaller 2B Qwen beats 2× larger 4B Gemma on Qwen's
+>    own NLL (`86.5 %` vs. `84.0 %`).
+>    See [Experiment 3 below](#experiment-3-own-perplexity-introspection-gemma-4-e4b--qwen-35-2b)
+>    and [`PERPLEXITY_INTROSPECTION.md`](PERPLEXITY_INTROSPECTION.md).
 
 > **Competition plan (Halo, Dec 1–10, Best Gemma post-train track).**
 > Gemma 4 12B already estimates its own context length to a median error of
@@ -145,13 +152,32 @@ and independent audit in `embedding_introspection/`.
   layers 6–34 (peak **83.7 %** at L34), and arrives at **L42** intact
   (**79.3 %** unseen, **73.0 %** anti-semantic).
 
-## Experiment 3: Own Perplexity & Surprise Introspection *(In Review / Work in Progress)*
+## Experiment 3: Own Perplexity Introspection (Gemma 4 E4B ↔ Qwen 3.5 2B)
 
-> **Status:** In review. Initial probing on untrained `Gemma 4 E4B` vs.
-> `Qwen 3.5 2B` is complete, while the full bidirectional 2×2 twin-control
-> replication (`Gemma ↔ Qwen`) is currently in progress and under audit.
-> Details and updates will be posted in
-> [`PERPLEXITY_INTROSPECTION.md`](PERPLEXITY_INTROSPECTION.md) once finalized.
+Every model computes its own token-level surprise (NLL / perplexity) on every
+text it reads. How accurately can an **untrained** model report that number
+aloud, how much does **10 minutes of LoRA** improve it, and does a symmetric
+**2×2 bidirectional twin control** confirm genuine privileged access? Full
+write-up: [`PERPLEXITY_INTROSPECTION.md`](PERPLEXITY_INTROSPECTION.md);
+scripts, 750-text 5-group benchmark, and JSONs in `perplexity_introspection/`.
+
+![Layer-by-layer perplexity probe R² across all 43 layers of untrained Gemma 4 E4B](assets/perplexity_layer_profile.png)
+
+- **Untrained vs. fine-tuned (200 unseen texts across 5 groups):**
+  - **Base Gemma 4 E4B (untrained):** carries own NLL strongly inside layers
+    12–42 (**`R² = 0.827`** at L12; **`R²(Δ) = 0.534`** at L40), yet only
+    weakly verbalizes it zero-shot (**`r = +0.377`** vs. `+0.120` for Qwen).
+  - **Fine-tuned Gemma 4 E4B (10 min LoRA):** jumps to **`r = +0.947`**,
+    **`MAE = 0.2025`** (**−68.9 %** error vs. mean baseline, **100 % valid**).
+- **Symmetric 2×2 double dissociation (`faze4_nll_2x2.json`, 100 unseen disagreement pairs):**
+  - **`Gemma → Gemma` (own):** **`91.0 %`** (`MAE 0.2025`, `r = 0.947`, partial `r = 0.704`)
+  - **`Gemma → Qwen` (external):** `84.0 %` (`MAE 0.2808`, `r = 0.913`, partial `r = 0.652`)
+  - **`Qwen → Qwen` (own):** **`86.5 %`** (`MAE 0.3040`, `r = 0.905`, partial `r = 0.641`)
+  - **`Qwen → Gemma` (external):** `78.0 %` (`MAE 0.2759`, `r = 0.899`, partial `r = 0.607`)
+  - Both models predict external NLL well from text cues (~78–84 %), **and**
+    both show a symmetric **+7.0 to +8.5 pp** privileged-access advantage on
+    their own NLL — with smaller 2B Qwen beating 2× larger 4B Gemma on Qwen's
+    own perplexity (`86.5 %` vs. `84.0 %`).
 
 ## Evaluation protocol
 
@@ -281,7 +307,7 @@ runs above: the competition work retrains the introspection dataset in Halo.
 | `EMBEDDING_INTROSPECTION.md` | Experiment 2 full write-up (English): own embedding table introspection on Gemma 4 E4B-it |
 | `assets/embedding_layer_profile.png` | layer-by-layer (0–42) linear probe signal flow figure |
 | `embedding_introspection/` | Experiment 2 scripts, evaluation JSONs, 300 unseen + 200 anti-semantic test sets, raw Czech preregistration (`PREREGISTRACE_V3.md`) and independent audit (`KONTROLA_GEMINI.md`) |
-| `PERPLEXITY_INTROSPECTION.md` | Experiment 3 *(In Review / Work in Progress)*: own perplexity & surprise introspection on Gemma 4 E4B vs. Qwen 3.5 2B |
+| `PERPLEXITY_INTROSPECTION.md` | Experiment 3 full write-up (English): own perplexity introspection & symmetric 2×2 double dissociation (`Gemma 4 E4B ↔ Qwen 3.5 2B`) |
 | `assets/perplexity_layer_profile.png` | layer-by-layer (0–42) perplexity & privileged-gap `Δ` Ridge probe figure |
 | `perplexity_introspection/` | Experiment 3 scripts (`p01`, `p02`, figure generator), 5-group 750-text dataset, and Phase 1 / Phase 2 JSON results |
 
