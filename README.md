@@ -2,9 +2,10 @@
 
 **📄 Short article (plain language): [Can a model learn to report its own internal state?](ARTICLE.md)**
 
-> **Three tasks, one research question:** Can a small open model be taught to
-> faithfully report its own internal state — something we can **independently
-> measure**, unlike open-ended self-reports ("what do you feel?")?
+> **Four tasks, one research question:** Can a small open model be taught to
+> faithfully **read** — and even **control** — its own internal state, using
+> quantities we can **independently measure**, unlike open-ended self-reports
+> ("what do you feel?")?
 >
 > 1. **Experiment 1 — Own Context Length (Gemma 4 12B):** base model fails
 >    (~100 % error) despite holding the number at layer 11; 1 hour of LoRA
@@ -32,6 +33,19 @@
 >    own NLL (`86.5 %` vs. `84.0 %`).
 >    See [Experiment 3 below](#experiment-3-own-perplexity-introspection-gemma-4-e4b--qwen-35-2b)
 >    and [`PERPLEXITY_INTROSPECTION.md`](PERPLEXITY_INTROSPECTION.md).
+> 4. **Experiment 4 — Voluntary Softmax Control (Gemma 4 E4B):**
+>    the reverse direction — can a model *write* its own next-token probability
+>    distribution on command (`70 % A / 30 % B`)? Base Gemma fails completely
+>    (`mass = 12.0 %`, `MAE = 40.3 pp`, `r = −0.013`). After **13.9 min of
+>    KL-LoRA** (`r = 16`, 300 steps), on **strictly unseen words and never-seen
+>    percentages (`20/40/60/80 %`, n = 120)** target mass jumps to **99.1 %**,
+>    `MAE` drops to **4.7 pp**, and correlation reaches **`r = +0.9735`**;
+>    200 live draws (`T = 1.0`) on unseen `river 70 % / stone 30 %` yield
+>    **`67.0 % / 33.0 % / 0.0 %` other**, and control transfers **zero-shot to
+>    3-word distributions** (`mass = 98.9 %`, `MAE = 9.1 pp`) despite training
+>    only on 2-word prompts.
+>    See [Experiment 4 below](#experiment-4-voluntary-softmax-control-gemma-4-e4b)
+>    and [`SOFTMAX_CONTROL.md`](SOFTMAX_CONTROL.md).
 
 > **Competition plan (Halo, Dec 1–10, Best Gemma post-train track).**
 > Gemma 4 12B already estimates its own context length to a median error of
@@ -178,6 +192,30 @@ scripts, 750-text 5-group benchmark, and JSONs in `perplexity_introspection/`.
     both show a symmetric **+7.0 to +8.5 pp** privileged-access advantage on
     their own NLL — with smaller 2B Qwen beating 2× larger 4B Gemma on Qwen's
     own perplexity (`86.5 %` vs. `84.0 %`).
+
+## Experiment 4: Voluntary Softmax Control (Gemma 4 E4B)
+
+Experiments 1–3 test **reading** an internal state. Experiment 4 tests the
+reverse: **voluntarily setting** the model's own next-token probability
+distribution to arbitrary requested percentages (e.g. `70 % river / 30 % stone`).
+Full write-up: [`SOFTMAX_CONTROL.md`](SOFTMAX_CONTROL.md); script and raw JSON
+in `softmax_control/`.
+
+![Experiment 4: Voluntary Softmax Control in Gemma 4 E4B](assets/softmax_control_results.png)
+
+- **Untrained `Gemma 4 E4B` (baseline):** fails completely on unseen words and
+  unseen percentages (`20/40/60/80 %`, `n = 120`) — **`mass(A+B) = 12.0 %`**,
+  **`MAE = 40.3 pp`**, **`r = −0.013`**.
+- **After 13.9 min of KL-LoRA (`r = 16`, 300 steps on 80 training words):**
+  - **Unseen words + never-seen percentages (`20/40/60/80 %`, `n = 120`):**
+    `mass(A+B)` = **`99.1 %`**, `MAE` = **`4.7 pp`**, **`r = +0.9735`**.
+  - **Unseen words + seen percentages (`10–90 %`, `n = 100`):**
+    `mass(A+B)` = **`99.3 %`**, `MAE` = **`4.5 pp`**, **`r = +0.9823`**.
+  - **Live sampling (`200` draws at `T = 1.0`, unseen `river 70 % / stone 30 %`):**
+    **`river = 67.0 %`**, **`stone = 33.0 %`**, **`other = 0.0 %`**.
+  - **Zero-shot 3-way generalization (never trained on 3 words!, `n = 25`):**
+    `mass(A+B+C)` jumps from `28.5 %` → **`98.9 %`**, `MAE` drops from
+    `23.8 pp` → **`9.1 pp`**.
 
 ## Evaluation protocol
 

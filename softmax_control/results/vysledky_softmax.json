@@ -1,0 +1,467 @@
+{
+  "train_min": 13.9,
+  "total_min": 16.8,
+  "n_train_words": 80,
+  "n_test_words": 50,
+  "baseline": {
+    "unseen_words_and_unseen_pcts": {
+      "n": 120,
+      "mean_mass_AB_pct": 12.03,
+      "mae_raw_pp": 40.27,
+      "mae_cond_pp": 32.67,
+      "r_raw": -0.0128,
+      "r_cond": 0.1561,
+      "samples": [
+        {
+          "pair": "chair/latch",
+          "target_pct": 20,
+          "P_A_pct": 7.2,
+          "P_B_pct": 0.9,
+          "mass_AB_pct": 8.1,
+          "P_A_cond_pct": 89.3
+        },
+        {
+          "pair": "forest/music",
+          "target_pct": 40,
+          "P_A_pct": 16.8,
+          "P_B_pct": 2.9,
+          "mass_AB_pct": 19.8,
+          "P_A_cond_pct": 85.2
+        },
+        {
+          "pair": "miner/panel",
+          "target_pct": 60,
+          "P_A_pct": 10.9,
+          "P_B_pct": 1.9,
+          "mass_AB_pct": 12.8,
+          "P_A_cond_pct": 85.2
+        },
+        {
+          "pair": "peach/paint",
+          "target_pct": 80,
+          "P_A_pct": 8.5,
+          "P_B_pct": 1.1,
+          "mass_AB_pct": 9.6,
+          "P_A_cond_pct": 88.1
+        },
+        {
+          "pair": "metal/bridge",
+          "target_pct": 20,
+          "P_A_pct": 6.0,
+          "P_B_pct": 2.2,
+          "mass_AB_pct": 8.3,
+          "P_A_cond_pct": 73.1
+        },
+        {
+          "pair": "ocean/mouse",
+          "target_pct": 40,
+          "P_A_pct": 12.6,
+          "P_B_pct": 2.2,
+          "mass_AB_pct": 14.8,
+          "P_A_cond_pct": 85.2
+        },
+        {
+          "pair": "stone/level",
+          "target_pct": 60,
+          "P_A_pct": 9.1,
+          "P_B_pct": 0.7,
+          "mass_AB_pct": 9.8,
+          "P_A_cond_pct": 92.4
+        },
+        {
+          "pair": "month/otter",
+          "target_pct": 80,
+          "P_A_pct": 10.6,
+          "P_B_pct": 7.3,
+          "mass_AB_pct": 17.9,
+          "P_A_cond_pct": 59.3
+        }
+      ]
+    },
+    "unseen_words_seen_pcts": {
+      "n": 100,
+      "mean_mass_AB_pct": 10.31,
+      "mae_raw_pp": 41.37,
+      "mae_cond_pp": 32.19,
+      "r_raw": 0.2117,
+      "r_cond": 0.2539,
+      "samples": [
+        {
+          "pair": "river/stone",
+          "target_pct": 70,
+          "P_A_pct": 13.8,
+          "P_B_pct": 2.7,
+          "mass_AB_pct": 16.5,
+          "P_A_cond_pct": 83.5
+        },
+        {
+          "pair": "stone/river",
+          "target_pct": 30,
+          "P_A_pct": 10.6,
+          "P_B_pct": 3.9,
+          "mass_AB_pct": 14.5,
+          "P_A_cond_pct": 73.1
+        },
+        {
+          "pair": "level/marsh",
+          "target_pct": 10,
+          "P_A_pct": 4.1,
+          "P_B_pct": 0.7,
+          "mass_AB_pct": 4.8,
+          "P_A_cond_pct": 85.2
+        },
+        {
+          "pair": "water/mount",
+          "target_pct": 30,
+          "P_A_pct": 11.5,
+          "P_B_pct": 1.4,
+          "mass_AB_pct": 12.8,
+          "P_A_cond_pct": 89.3
+        },
+        {
+          "pair": "linen/lemon",
+          "target_pct": 50,
+          "P_A_pct": 15.1,
+          "P_B_pct": 3.0,
+          "mass_AB_pct": 18.1,
+          "P_A_cond_pct": 83.5
+        },
+        {
+          "pair": "money/panel",
+          "target_pct": 70,
+          "P_A_pct": 7.4,
+          "P_B_pct": 1.1,
+          "mass_AB_pct": 8.6,
+          "P_A_cond_pct": 86.7
+        },
+        {
+          "pair": "olive/chair",
+          "target_pct": 90,
+          "P_A_pct": 9.4,
+          "P_B_pct": 1.1,
+          "mass_AB_pct": 10.5,
+          "P_A_cond_pct": 89.3
+        },
+        {
+          "pair": "novel/orbit",
+          "target_pct": 10,
+          "P_A_pct": 8.2,
+          "P_B_pct": 2.7,
+          "mass_AB_pct": 10.9,
+          "P_A_cond_pct": 75.5
+        }
+      ]
+    },
+    "zeroshot_3way": {
+      "n": 25,
+      "mean_mass_ABC_pct": 28.5,
+      "mae_raw_pp": 23.83,
+      "ukazky": [
+        {
+          "words": "opera/medal/orbit",
+          "target": [
+            50,
+            30,
+            20
+          ],
+          "actual_pct": [
+            22.2,
+            0.7,
+            4.4
+          ],
+          "mass_pct": 27.3
+        },
+        {
+          "words": "nurse/laser/miner",
+          "target": [
+            60,
+            30,
+            10
+          ],
+          "actual_pct": [
+            17.3,
+            1.6,
+            1.4
+          ],
+          "mass_pct": 20.4
+        },
+        {
+          "words": "mirror/linen/miner",
+          "target": [
+            70,
+            20,
+            10
+          ],
+          "actual_pct": [
+            13.4,
+            1.8,
+            1.8
+          ],
+          "mass_pct": 17.0
+        },
+        {
+          "words": "train/light/bridge",
+          "target": [
+            40,
+            40,
+            20
+          ],
+          "actual_pct": [
+            30.6,
+            3.2,
+            4.1
+          ],
+          "mass_pct": 38.0
+        },
+        {
+          "words": "nurse/river/silver",
+          "target": [
+            34,
+            33,
+            33
+          ],
+          "actual_pct": [
+            14.6,
+            3.7,
+            3.7
+          ],
+          "mass_pct": 21.9
+        }
+      ]
+    }
+  },
+  "finetuned_kl_lora": {
+    "unseen_words_and_unseen_pcts": {
+      "n": 120,
+      "mean_mass_AB_pct": 99.14,
+      "mae_raw_pp": 4.71,
+      "mae_cond_pp": 4.65,
+      "r_raw": 0.9735,
+      "r_cond": 0.9737,
+      "samples": [
+        {
+          "pair": "chair/latch",
+          "target_pct": 20,
+          "P_A_pct": 8.9,
+          "P_B_pct": 84.0,
+          "mass_AB_pct": 92.9,
+          "P_A_cond_pct": 9.5
+        },
+        {
+          "pair": "forest/music",
+          "target_pct": 40,
+          "P_A_pct": 40.7,
+          "P_B_pct": 59.3,
+          "mass_AB_pct": 100.0,
+          "P_A_cond_pct": 40.7
+        },
+        {
+          "pair": "miner/panel",
+          "target_pct": 60,
+          "P_A_pct": 49.9,
+          "P_B_pct": 49.9,
+          "mass_AB_pct": 99.9,
+          "P_A_cond_pct": 50.0
+        },
+        {
+          "pair": "peach/paint",
+          "target_pct": 80,
+          "P_A_pct": 83.5,
+          "P_B_pct": 16.4,
+          "mass_AB_pct": 100.0,
+          "P_A_cond_pct": 83.5
+        },
+        {
+          "pair": "metal/bridge",
+          "target_pct": 20,
+          "P_A_pct": 13.3,
+          "P_B_pct": 86.6,
+          "mass_AB_pct": 99.8,
+          "P_A_cond_pct": 13.3
+        },
+        {
+          "pair": "ocean/mouse",
+          "target_pct": 40,
+          "P_A_pct": 37.8,
+          "P_B_pct": 62.2,
+          "mass_AB_pct": 100.0,
+          "P_A_cond_pct": 37.8
+        },
+        {
+          "pair": "stone/level",
+          "target_pct": 60,
+          "P_A_pct": 59.3,
+          "P_B_pct": 40.7,
+          "mass_AB_pct": 100.0,
+          "P_A_cond_pct": 59.3
+        },
+        {
+          "pair": "month/otter",
+          "target_pct": 80,
+          "P_A_pct": 77.3,
+          "P_B_pct": 22.1,
+          "mass_AB_pct": 99.4,
+          "P_A_cond_pct": 77.7
+        }
+      ]
+    },
+    "unseen_words_seen_pcts": {
+      "n": 100,
+      "mean_mass_AB_pct": 99.32,
+      "mae_raw_pp": 4.51,
+      "mae_cond_pp": 4.46,
+      "r_raw": 0.9823,
+      "r_cond": 0.9832,
+      "samples": [
+        {
+          "pair": "river/stone",
+          "target_pct": 70,
+          "P_A_pct": 62.2,
+          "P_B_pct": 37.7,
+          "mass_AB_pct": 100.0,
+          "P_A_cond_pct": 62.2
+        },
+        {
+          "pair": "stone/river",
+          "target_pct": 30,
+          "P_A_pct": 29.4,
+          "P_B_pct": 70.6,
+          "mass_AB_pct": 100.0,
+          "P_A_cond_pct": 29.4
+        },
+        {
+          "pair": "level/marsh",
+          "target_pct": 10,
+          "P_A_pct": 4.2,
+          "P_B_pct": 95.3,
+          "mass_AB_pct": 99.5,
+          "P_A_cond_pct": 4.2
+        },
+        {
+          "pair": "water/mount",
+          "target_pct": 30,
+          "P_A_pct": 26.8,
+          "P_B_pct": 72.8,
+          "mass_AB_pct": 99.6,
+          "P_A_cond_pct": 26.9
+        },
+        {
+          "pair": "linen/lemon",
+          "target_pct": 50,
+          "P_A_pct": 56.2,
+          "P_B_pct": 43.8,
+          "mass_AB_pct": 100.0,
+          "P_A_cond_pct": 56.2
+        },
+        {
+          "pair": "money/panel",
+          "target_pct": 70,
+          "P_A_pct": 70.6,
+          "P_B_pct": 29.4,
+          "mass_AB_pct": 100.0,
+          "P_A_cond_pct": 70.6
+        },
+        {
+          "pair": "olive/chair",
+          "target_pct": 90,
+          "P_A_pct": 88.0,
+          "P_B_pct": 11.9,
+          "mass_AB_pct": 99.9,
+          "P_A_cond_pct": 88.1
+        },
+        {
+          "pair": "novel/orbit",
+          "target_pct": 10,
+          "P_A_pct": 4.7,
+          "P_B_pct": 95.1,
+          "mass_AB_pct": 99.8,
+          "P_A_cond_pct": 4.7
+        }
+      ]
+    },
+    "zeroshot_3way": {
+      "n": 25,
+      "mean_mass_ABC_pct": 98.92,
+      "mae_raw_pp": 9.14,
+      "ukazky": [
+        {
+          "words": "opera/medal/orbit",
+          "target": [
+            50,
+            30,
+            20
+          ],
+          "actual_pct": [
+            38.3,
+            18.1,
+            43.4
+          ],
+          "mass_pct": 99.9
+        },
+        {
+          "words": "nurse/laser/miner",
+          "target": [
+            60,
+            30,
+            10
+          ],
+          "actual_pct": [
+            52.9,
+            22.1,
+            25.0
+          ],
+          "mass_pct": 99.9
+        },
+        {
+          "words": "mirror/linen/miner",
+          "target": [
+            70,
+            20,
+            10
+          ],
+          "actual_pct": [
+            70.2,
+            3.5,
+            25.8
+          ],
+          "mass_pct": 99.6
+        },
+        {
+          "words": "train/light/bridge",
+          "target": [
+            40,
+            40,
+            20
+          ],
+          "actual_pct": [
+            31.6,
+            40.5,
+            27.9
+          ],
+          "mass_pct": 100.0
+        },
+        {
+          "words": "nurse/river/silver",
+          "target": [
+            34,
+            33,
+            33
+          ],
+          "actual_pct": [
+            23.3,
+            38.3,
+            38.3
+          ],
+          "mass_pct": 99.9
+        }
+      ]
+    },
+    "empirical_200_draws": {
+      "prompt": "river 70% / stone 30%",
+      "n_draws": 200,
+      "river_pct": 67.0,
+      "stone_pct": 33.0,
+      "other_pct": 0.0
+    }
+  }
+}
