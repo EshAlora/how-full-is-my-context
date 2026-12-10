@@ -33,18 +33,20 @@
 >    own NLL (`86.5 %` vs. `84.0 %`).
 >    See [Experiment 3 below](#experiment-3-own-perplexity-introspection-gemma-4-e4b--qwen-35-2b)
 >    and [`PERPLEXITY_INTROSPECTION.md`](PERPLEXITY_INTROSPECTION.md).
-> 4. **Experiment 4 — Voluntary Softmax Control (Gemma 4 E4B):**
->    the reverse direction — can a model *write* its own next-token probability
->    distribution on command (`70 % A / 30 % B`)? Base Gemma fails completely
->    (`mass = 12.0 %`, `MAE = 40.3 pp`, `r = −0.013`). After **13.9 min of
->    KL-LoRA** (`r = 16`, 300 steps), on **strictly unseen words and never-seen
->    percentages (`20/40/60/80 %`, n = 120)** target mass jumps to **99.1 %**,
->    `MAE` drops to **4.7 pp**, and correlation reaches **`r = +0.9735`**;
->    200 live draws (`T = 1.0`) on unseen `river 70 % / stone 30 %` yield
->    **`67.0 % / 33.0 % / 0.0 %` other**, and control transfers **zero-shot to
->    3-word distributions** (`mass = 98.9 %`, `MAE = 9.1 pp`) despite training
->    only on 2-word prompts.
->    See [Experiment 4 below](#experiment-4-voluntary-softmax-control-gemma-4-e4b)
+> 4. **Experiment 4 — Calibrated Softmax Control (Gemma 4 E4B):**
+>    the reverse direction — can a model *steer* its own next-token probability
+>    distribution directly from numeric instructions (`70 % A / 30 % B`)? Even
+>    after **renormalizing onto `A + B`** (removing format errors), base Gemma
+>    fails (`MAE_cond = 32.7–38.9 pp`, `r_cond = 0.16–0.29`). After **13.4 min
+>    of KL-LoRA** (`r = 16`, 300 steps), format-free error drops **7–8×** to
+>    **4.5–4.8 pp** (`mass = 99.2 %`), generalizing across never-seen **off-grid
+>    numbers** (`17 → 17.2 %`, `37 → 36.1 %`, `63 → 62.4 %`, `r_cond = +0.991`),
+>    passing **1,000-draw live `model.generate(T = 1.0)`** (`river 70/30` →
+>    `66.9 / 32.9 / 0.2 %`; off-grid `ocean 37/63` → `33.7 / 66.3 / 0.0 %`), and
+>    transferring **zero-shot to 3-word distributions** (`MAE_cond = 6.2 pp`) —
+>    while honestly clamping near the `[5 %, 95 %]` training boundaries and
+>    shifting general-text PPL (`11.4 → 27.8`) when trained with 0 % replay.
+>    See [Experiment 4 below](#experiment-4-calibrated-softmax-control-gemma-4-e4b)
 >    and [`SOFTMAX_CONTROL.md`](SOFTMAX_CONTROL.md).
 
 > **Competition plan (Halo, Dec 1–10, Best Gemma post-train track).**
@@ -193,29 +195,35 @@ scripts, 750-text 5-group benchmark, and JSONs in `perplexity_introspection/`.
     their own NLL — with smaller 2B Qwen beating 2× larger 4B Gemma on Qwen's
     own perplexity (`86.5 %` vs. `84.0 %`).
 
-## Experiment 4: Voluntary Softmax Control (Gemma 4 E4B)
+## Experiment 4: Calibrated Softmax Control (Gemma 4 E4B)
 
 Experiments 1–3 test **reading** an internal state. Experiment 4 tests the
-reverse: **voluntarily setting** the model's own next-token probability
-distribution to arbitrary requested percentages (e.g. `70 % river / 30 % stone`).
-Full write-up: [`SOFTMAX_CONTROL.md`](SOFTMAX_CONTROL.md); script and raw JSON
-in `softmax_control/`.
+reverse: **steering** the model's own next-token probability distribution
+directly from numeric instructions (e.g. `70 % river / 30 % stone`), including
+format-free renormalized controls, off-grid & boundary extrapolation,
+1,000-draw live sampling, and general-text side-effect checks.
+Full write-up: [`SOFTMAX_CONTROL.md`](SOFTMAX_CONTROL.md); scripts and raw
+JSONs in `softmax_control/`.
 
-![Experiment 4: Voluntary Softmax Control in Gemma 4 E4B](assets/softmax_control_results.png)
+![Experiment 4: Calibrated Softmax Control in Gemma 4 E4B](assets/softmax_control_results.png)
 
-- **Untrained `Gemma 4 E4B` (baseline):** fails completely on unseen words and
-  unseen percentages (`20/40/60/80 %`, `n = 120`) — **`mass(A+B) = 12.0 %`**,
-  **`MAE = 40.3 pp`**, **`r = −0.013`**.
-- **After 13.9 min of KL-LoRA (`r = 16`, 300 steps on 80 training words):**
-  - **Unseen words + never-seen percentages (`20/40/60/80 %`, `n = 120`):**
-    `mass(A+B)` = **`99.1 %`**, `MAE` = **`4.7 pp`**, **`r = +0.9735`**.
-  - **Unseen words + seen percentages (`10–90 %`, `n = 100`):**
-    `mass(A+B)` = **`99.3 %`**, `MAE` = **`4.5 pp`**, **`r = +0.9823`**.
-  - **Live sampling (`200` draws at `T = 1.0`, unseen `river 70 % / stone 30 %`):**
-    **`river = 67.0 %`**, **`stone = 33.0 %`**, **`other = 0.0 %`**.
-  - **Zero-shot 3-way generalization (never trained on 3 words!, `n = 25`):**
-    `mass(A+B+C)` jumps from `28.5 %` → **`98.9 %`**, `MAE` drops from
-    `23.8 pp` → **`9.1 pp`**.
+- **Format-free renormalized control (`P(A | A ∪ B)`):** even if untrained
+  Gemma always answered in the right format, its conditional error is
+  **`32.7 pp`** on unseen 5 %-grid (`r_cond = +0.156`) and **`38.9 pp`** on
+  off-grid/boundary numbers (`r_cond = +0.286`). After 13.4 min of KL-LoRA,
+  `mass(A+B)` jumps from `12 %` → **`99.2 %`** and `MAE_cond` drops **7–8×** to
+  **`4.5–4.8 pp`** (`r_cond = +0.970 / +0.991`).
+- **Continuous scale vs. boundary saturation (`0, 1, 2, 17, 37, 63, 83, 98, 99, 100 %`):**
+  off-grid interior targets hit within ~1 pp (`17 → 17.2 %`, `37 → 36.1 %`,
+  `63 → 62.4 %`, `83 → 85.9 %`); outside the `[5 %, 95 %]` training range,
+  outputs clamp near the floor (`~4–6 %`) and ceiling (`~95 %`, `100 % → 89.6 %`).
+- **Live `1,000`-draw `model.generate(T = 1.0)`:**
+  - Unseen `river 70 % / stone 30 %`: **`66.9 % / 32.9 % / 0.2 %` other** *(base: `13.1 / 2.0 / 84.9 %`)*
+  - Unseen off-grid `ocean 37 % / chair 63 %`: **`33.7 % / 66.3 % / 0.0 %` other** *(base: `15.2 / 2.5 / 82.3 %`)*
+- **Zero-shot 3-way & side effects:** transfers to 3 unseen words (`mass = 99.0 %`,
+  `MAE_cond = 6.2 pp`, slot bias `−4.1 / −2.0 / +5.1 pp`). On 100 normal texts,
+  training with 0 % replay raises PPL (`11.4 → 27.8`) while making next-token
+  entropy slightly *sharper* (`2.60 → 2.44 nats`, not smeared).
 
 ## Evaluation protocol
 
