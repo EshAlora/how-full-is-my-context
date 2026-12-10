@@ -1,6 +1,6 @@
 {
  "model": "gemma4_31B_base",
- "adresar": "/mnt/a/AI revolution/Blecha/modely/google__gemma-4-31B",
+ "adresar": "/workspace/project/modely/google__gemma-4-31B",
  "n": 600,
  "vrstev": 60,
  "konec_textu": {

@@ -12,14 +12,14 @@ import numpy as np
 from safetensors import safe_open
 from transformers import AutoTokenizer
 
-sys.path.insert(0, "/mnt/a/AI revolution/Blecha/wsl")
-sys.path.insert(0, "/mnt/a/AI revolution/Blecha/jana/introspekce_slovniku")
+sys.path.insert(0, "/workspace/project/wsl")
+sys.path.insert(0, "/workspace/project/word_introspection")
 from spolecne import bos_ids
 import i34_prompt as P
 
-MD = "/mnt/a/AI revolution/Blecha/modely/google__gemma-4-E4B-it"
-TU = pathlib.Path("/mnt/a/AI revolution/Blecha/jana/introspekce_slovniku")
-D = pathlib.Path("/mnt/d/AI revolution/Blecha-modely/slovniky_obri/introspekce")
+MD = "/workspace/project/modely/google__gemma-4-E4B-it"
+TU = pathlib.Path("/workspace/project/word_introspection")
+D = pathlib.Path("/workspace/models/slovniky_obri/introspekce")
 
 tok = AutoTokenizer.from_pretrained(MD)
 print("=== 1. TOKENIZER & CHAT SABLONA ===")
@@ -151,7 +151,7 @@ for sb in sorted(pathlib.Path(MD).glob("*.safetensors")):
 
 # Rekonstrukce poolu slov pro centrovanou kosinovou podobnost
 W = json.load(open(D / "slova.json"))
-CET = {l.split("\t")[0] for k, l in enumerate(open("/mnt/d/AI revolution/Blecha-modely/data_cs_en/stats/cetnosti_eng_Latn.tsv", encoding="utf-8")) if k < 8000}
+CET = {l.split("\t")[0] for k, l in enumerate(open("/workspace/models/data_cs_en/stats/cetnosti_eng_Latn.tsv", encoding="utf-8")) if k < 8000}
 i10 = json.load(open(TU / "gemma_e4b.json"))
 vyh10 = {w for _, p, q in i10["polozky"] for w in (p[0], p[1], q[0], q[1])}
 pool_w, pool_tid = [], []

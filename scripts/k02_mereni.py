@@ -5,11 +5,11 @@
     test na TEST_ROZSAH a TEST_MIMO; hlásí medián relativní chyby.
 Výstup MERENI_<model>.json. python k02_mereni.py <model> (WSL)"""
 import sys, json, re, math, pathlib, torch, numpy as np
-sys.path.insert(0, "/mnt/a/AI revolution/Blecha/wsl")
+sys.path.insert(0, "/workspace/project/wsl")
 from spolecne import load, bos_ids
 from peft import PeftModel
-K = pathlib.Path(__file__).resolve().parent; B_ = pathlib.Path("/mnt/a/AI revolution/Blecha"); JM = sys.argv[1]
-tok, m = load("/mnt/d/AI revolution/Blecha-modely/modely/google__gemma-4-12B")
+K = pathlib.Path(__file__).resolve().parent; B_ = pathlib.Path("/workspace/project"); JM = sys.argv[1]
+tok, m = load("/workspace/models/modely/google__gemma-4-12B")
 if JM != "zaklad": m = PeftModel.from_pretrained(m, str(B_ / "lora" / JM))
 m.eval()
 def nacti(f): return [json.loads(l) for l in open(K / f, encoding="utf-8")]

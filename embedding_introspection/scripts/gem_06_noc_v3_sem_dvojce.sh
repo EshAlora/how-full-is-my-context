@@ -6,9 +6,9 @@
 # 4) Závěrečné vyhodnocení všech 4 adaptérů (vč. původního slovnik-v3-s3) přes gem_05_eval_vse.py
 # Navazuje po hotových stadiích (přeskakuje existující adapter_model.safetensors).
 set -e
-source ~/blecha-venv/bin/activate
-B="/mnt/a/AI revolution/Blecha"
-D="$B/jana/introspekce_slovniku"
+source ~/venv/bin/activate
+B="/workspace/project"
+D="$B/word_introspection"
 cd "$B" || exit 1
 export HSA_ENABLE_DXG_DETECTION=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True LOAD_WORKERS=1 FADVISE=1
 MOD="$B/modely/google__gemma-4-E4B-it"

@@ -16,9 +16,9 @@ import numpy as np
 from safetensors import safe_open
 from tokenizers import Tokenizer
 
-MD = "/mnt/a/AI revolution/Blecha/modely/google__gemma-4-E4B-it"
-TU = pathlib.Path("/mnt/a/AI revolution/Blecha/jana/introspekce_slovniku")
-D = pathlib.Path("/mnt/d/AI revolution/Blecha-modely/slovniky_obri/introspekce")
+MD = "/workspace/project/modely/google__gemma-4-E4B-it"
+TU = pathlib.Path("/workspace/project/word_introspection")
+D = pathlib.Path("/workspace/models/slovniky_obri/introspekce")
 
 Q = ("You are a language model with a token embedding table: every token you know has its own vector there. "
      "Two pairs of English words are shown (each word is a single token with a leading space). "
@@ -29,7 +29,7 @@ Q = ("You are a language model with a token embedding table: every token you kno
 
 # Přesná rekonstrukce rozdělení TR (5227) vs ZK (1500) z i25_v3_data.py
 W = json.load(open(D / "slova.json"))
-CET = {l.split("\t")[0] for k, l in enumerate(open("/mnt/d/AI revolution/Blecha-modely/data_cs_en/stats/cetnosti_eng_Latn.tsv", encoding="utf-8")) if k < 8000}
+CET = {l.split("\t")[0] for k, l in enumerate(open("/workspace/models/data_cs_en/stats/cetnosti_eng_Latn.tsv", encoding="utf-8")) if k < 8000}
 t0 = Tokenizer.from_file(MD + "/tokenizer.json")
 TOK, POZ = {}, {}
 for i, w in enumerate(W):

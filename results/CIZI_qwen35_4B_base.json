@@ -1,6 +1,6 @@
 {
  "model": "qwen35_4B_base",
- "adresar": "/mnt/a/AI revolution/Blecha/modely/Qwen__Qwen3.5-4B-Base",
+ "adresar": "/workspace/project/modely/Qwen__Qwen3.5-4B-Base",
  "n": 600,
  "vrstev": 32,
  "konec_textu": {

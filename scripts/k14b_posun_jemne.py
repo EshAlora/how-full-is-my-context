@@ -5,13 +5,13 @@ Směry: (a) „sonda“ = ridge z UVNITR (stav za otázkou, naučená), škálov
 (b) „rozdíl“ = průměr dlouhých (horní čtvrtina) minus krátkých (dolní čtvrtina) stavů, násobek a; (c) kontrola: náhodný směr stejné délky jako (b).
 30 testovacích textů 200–1500 tokenů, greedy 12 tokenů. Výstup POSUN_JEMNE.json (medián poměru odhad/odhad bez zásahu)."""
 import sys, json, re, random, pathlib, torch, numpy as np
-sys.path.insert(0, "/mnt/a/AI revolution/Blecha/wsl")
+sys.path.insert(0, "/workspace/project/wsl")
 from spolecne import load, bos_ids
 from peft import PeftModel
-K = pathlib.Path(__file__).resolve().parent; B_ = pathlib.Path("/mnt/a/AI revolution/Blecha")
-AK = torch.load("/mnt/d/AI revolution/Blecha-modely/kontext_odhad/aktivace_uvnitr.pt")
+K = pathlib.Path(__file__).resolve().parent; B_ = pathlib.Path("/workspace/project")
+AK = torch.load("/workspace/models/kontext_odhad/aktivace_uvnitr.pt")
 Hq = AK["AKT"]["uceny"]["Hq"].float().numpy(); y = np.log(np.array(AK["delky"], dtype=np.float64))
-tok, base = load("/mnt/d/AI revolution/Blecha-modely/modely/google__gemma-4-12B")
+tok, base = load("/workspace/models/modely/google__gemma-4-12B")
 m = PeftModel.from_pretrained(base, str(B_ / "lora/kontext-odhad-12b-s23")); m.eval()
 VRSTVY = next(mod for nm, mod in m.named_modules() if nm.endswith("language_model.layers"))
 # stejné texty jako k11 (stejný výběr a semínko)

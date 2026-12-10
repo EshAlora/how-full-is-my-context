@@ -22,9 +22,9 @@ from transformers import (
 )
 from peft import LoraConfig, get_peft_model
 
-GEMMA_DIR = "/mnt/d/AI revolution/Blecha-modely/modely/google__gemma-4-E4B"
-PPL_DATA = pathlib.Path("/mnt/a/AI revolution/Blecha/introspekce_perplexity/texty_5skupin_750.jsonl")
-OUT_DIR = pathlib.Path("/mnt/a/AI revolution/Blecha/introspekce_softmax")
+GEMMA_DIR = "/workspace/models/modely/google__gemma-4-E4B"
+PPL_DATA = pathlib.Path("/workspace/project/introspekce_perplexity/texty_5skupin_750.jsonl")
+OUT_DIR = pathlib.Path("/workspace/project/introspekce_softmax")
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 ADAPTER_DIR = OUT_DIR / "lora_e4b_softmax"
 RES_FILE = OUT_DIR / "vysledky_kontroly.json"

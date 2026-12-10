@@ -2,11 +2,11 @@
 """Rozsekané tokeny (PREDIKCE_ROZSEKANE.md). Text se podá jako input_ids rozsekané na dvojice / jednotlivé znaky (dekódováno stejně), prefix a otázka kanonicky.
 Naučená 12B i základ: odhad počtu tokenů (greedy) a kontrola srozumitelnosti (zopakuj první větu → podobnost difflib). Výstup ROZSEKANE.json."""
 import sys, json, re, difflib, pathlib, statistics as st, torch
-sys.path.insert(0, "/mnt/a/AI revolution/Blecha/wsl")
+sys.path.insert(0, "/workspace/project/wsl")
 from spolecne import load, bos_ids
 from peft import PeftModel
-K = pathlib.Path(__file__).resolve().parent; B_ = pathlib.Path("/mnt/a/AI revolution/Blecha")
-tok, base = load("/mnt/d/AI revolution/Blecha-modely/modely/google__gemma-4-12B")
+K = pathlib.Path(__file__).resolve().parent; B_ = pathlib.Path("/workspace/project")
+tok, base = load("/workspace/models/modely/google__gemma-4-12B")
 m = PeftModel.from_pretrained(base, str(B_ / "lora/kontext-odhad-12b-s23")); m.eval()
 V = tok.get_vocab(); NL = tok("\n", add_special_tokens=False)["input_ids"]
 def kusy(slovo, n):   # slovo s případnou mezerou na začátku → tokeny po n znacích (s „▁“ u prvního, když je mezera)

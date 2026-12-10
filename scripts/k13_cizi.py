@@ -5,7 +5,7 @@ Na STEJNÉM modelu dvě věci: (1) zeptat se slovy („How many tokens are in th
 Kontrola obsahem (průměr vrstvy 0), zamíchané štítky, rozsekané texty (dvojice znaků) jen na konci textu.
 Délky ve VLASTNÍCH tokenech modelu. python k13_cizi.py <adresář> <jméno> → CIZI_<jméno>.json"""
 import os, sys, json, re, random, pathlib, torch, numpy as np
-sys.path.insert(0, "/mnt/a/AI revolution/Blecha/wsl")
+sys.path.insert(0, "/workspace/project/wsl")
 from spolecne import load, bos_ids
 K = pathlib.Path(__file__).resolve().parent; MD, JM = sys.argv[1], sys.argv[2]
 tok, m = load(MD); m.eval(); MAXTOK = int(os.environ.get("MAXTOK", "1800"))   # 20. 11.: Gemma 31B s 1800 přetekla paměť karty

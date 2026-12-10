@@ -24,11 +24,11 @@ import torch
 import torch.nn.functional as F
 from transformers import AutoConfig, AutoModelForCausalLM, AutoModelForImageTextToText, AutoTokenizer
 
-GEMMA_DIR = "/mnt/d/AI revolution/Blecha-modely/modely/google__gemma-4-E4B"
-QWEN_DIR = "/mnt/d/AI revolution/Blecha-modely/Qwen__Qwen3.5-2B"
-HUMAN_SRC = pathlib.Path("/mnt/a/AI revolution/Blecha/centroid/clora_data/final_10_sad/flora.jsonl")
+GEMMA_DIR = "/workspace/models/modely/google__gemma-4-E4B"
+QWEN_DIR = "/workspace/models/Qwen__Qwen3.5-2B"
+HUMAN_SRC = pathlib.Path("/workspace/data/dialogues_cs.jsonl")
 
-OUT_DIR = pathlib.Path("/mnt/a/AI revolution/Blecha/introspekce_perplexity")
+OUT_DIR = pathlib.Path("/workspace/project/introspekce_perplexity")
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 TEXTS_FILE = OUT_DIR / "texty_5skupin_750.jsonl"
 REPORT_FILE = OUT_DIR / "faze1_rentgen.json"

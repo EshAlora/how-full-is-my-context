@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Graf: skutečná délka × odhad naučené Gemmy 12B (otázka na tokeny), i za hranicí učení (1800). TEST_ROZSAH + TEST_MIMO z MERENI_kontext-odhad-12b-s23.json.
-Výstup _pro-autorku/Odhad kontextu/graf_odhad_delky.png + klouzavý medián poměru po pásmech."""
+Výstup figures/graf_odhad_delky.png + klouzavý medián poměru po pásmech."""
 import json, pathlib, statistics as st
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 K = pathlib.Path(__file__).resolve().parent
@@ -23,5 +23,5 @@ for lo, hi in pasma:
 ax.plot([a for a, _ in med], [b for _, b in med], color="#C0392B", lw=2.5, marker="o", label="medián po pásmech")
 ax.set_xlabel("skutečná délka textu (tokeny)"); ax.set_ylabel("odhad modelu (tokeny)")
 ax.set_title("Gemma 12B po hodině učení: odhad délky i za hranicí učení"); ax.legend(loc="upper left"); ax.grid(alpha=0.3)
-o = pathlib.Path("A:/AI revolution/_pro-autorku/Odhad kontextu"); o.mkdir(parents=True, exist_ok=True)
+o = pathlib.Path("/workspace/figures"); o.mkdir(parents=True, exist_ok=True)
 fig.tight_layout(); fig.savefig(o / "graf_odhad_delky.png", dpi=130); print("uloženo", o / "graf_odhad_delky.png")

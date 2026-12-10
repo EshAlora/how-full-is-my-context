@@ -6,11 +6,11 @@ Naučená Gemma 12B (kontext-odhad-12b-s23), dva testy:
 (A, doplněk) Posun jen textu: BOS na pozici 0, zbytek posunut o +500 (změní se vzdálenost od BOS). Nulový výsledek není důkaz. Rozbitý výstup = selhání, ne nález.
 Výstup POZICE.json."""
 import sys, json, re, math, random, pathlib, statistics as st, torch
-sys.path.insert(0, "/mnt/a/AI revolution/Blecha/wsl")
+sys.path.insert(0, "/workspace/project/wsl")
 from spolecne import load, bos_ids
 from peft import PeftModel
-K = pathlib.Path(__file__).resolve().parent; B_ = pathlib.Path("/mnt/a/AI revolution/Blecha")
-tok, m = load("/mnt/d/AI revolution/Blecha-modely/modely/google__gemma-4-12B")
+K = pathlib.Path(__file__).resolve().parent; B_ = pathlib.Path("/workspace/project")
+tok, m = load("/workspace/models/modely/google__gemma-4-12B")
 m = PeftModel.from_pretrained(m, str(B_ / "lora/kontext-odhad-12b-s23")); m.eval()
 NL = tok("\n", add_special_tokens=False)["input_ids"]; Q = "How many tokens are in the text above?"
 def ntok(t): return len(tok(t, add_special_tokens=False)["input_ids"])

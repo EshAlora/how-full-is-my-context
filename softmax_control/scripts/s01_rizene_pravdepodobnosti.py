@@ -19,8 +19,8 @@ from transformers import (
 )
 from peft import LoraConfig, get_peft_model
 
-GEMMA_DIR = "/mnt/d/AI revolution/Blecha-modely/modely/google__gemma-4-E4B"
-OUT_DIR = pathlib.Path("/mnt/a/AI revolution/Blecha/introspekce_softmax")
+GEMMA_DIR = "/workspace/models/modely/google__gemma-4-E4B"
+OUT_DIR = pathlib.Path("/workspace/project/introspekce_softmax")
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 RES_FILE = OUT_DIR / "vysledky_softmax.json"
 PRUBEH = OUT_DIR / "PRUBEH.log"

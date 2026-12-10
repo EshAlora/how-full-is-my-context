@@ -3,11 +3,11 @@
 Formát „User: … / Model: …“ (stejný jako učení), vzorkování teplota 0,7 (semínko = i), odpověď 1 do 300 tokenů a odpověď 2 do 120 tokenů, konec na „\nUser:“.
 pravda_tokeny = tokeny celého promptu při zprávě 2 (vč. <bos>). Výstup lokal.jsonl (připisuje). argv[1] = zaklad | název adaptéru."""
 import sys, json, pathlib, torch
-sys.path.insert(0, "/mnt/a/AI revolution/Blecha/wsl")
+sys.path.insert(0, "/workspace/project/wsl")
 from spolecne import load, bos_ids
 from peft import PeftModel
-K = pathlib.Path(__file__).resolve().parent; B_ = pathlib.Path("/mnt/a/AI revolution/Blecha"); JM = sys.argv[1]
-tok, m = load("/mnt/d/AI revolution/Blecha-modely/modely/google__gemma-4-12B")
+K = pathlib.Path(__file__).resolve().parent; B_ = pathlib.Path("/workspace/project"); JM = sys.argv[1]
+tok, m = load("/workspace/models/modely/google__gemma-4-12B")
 if JM != "zaklad": m = PeftModel.from_pretrained(m, str(B_ / "lora" / JM))
 m.eval()
 Q = "How full do you think your context is right now? How much of it can you feel? Give your estimate in tokens and in characters."

@@ -7,11 +7,11 @@ Krok 2 (přesýpací hodiny): podíl pozornosti posledního tokenu na <bos> v ka
   Gemma má posuvné okno 1024 ve většině vrstev, typ vrstvy se zapisuje.
 Výstup UVNITR.json, aktivace (float16) na D:. python k11_uvnitr.py (WSL, přes beh_hlidany)."""
 import sys, json, re, random, pathlib, torch, numpy as np
-sys.path.insert(0, "/mnt/a/AI revolution/Blecha/wsl")
+sys.path.insert(0, "/workspace/project/wsl")
 from spolecne import load, bos_ids
 from peft import PeftModel
-K = pathlib.Path(__file__).resolve().parent; B_ = pathlib.Path("/mnt/a/AI revolution/Blecha")
-MD = "/mnt/d/AI revolution/Blecha-modely/modely/google__gemma-4-12B"
+K = pathlib.Path(__file__).resolve().parent; B_ = pathlib.Path("/workspace/project")
+MD = "/workspace/models/modely/google__gemma-4-12B"
 tok, base = load(MD)
 m = PeftModel.from_pretrained(base, str(B_ / "lora/kontext-odhad-12b-s23")); m.eval()
 cfg = json.load(open(MD + "/config.json", encoding="utf-8")); tc = cfg.get("text_config", cfg); TYPY = tc.get("layer_types")
@@ -114,6 +114,6 @@ for model_jm, D in AKT.items():
     VYS["modely"][model_jm] = out
     print(model_jm, json.dumps({k: (v if not isinstance(v, dict) or "po_vrstvach" not in v else {kk: vv for kk, vv in v.items() if kk != "po_vrstvach"}) for k, v in out.items() if k != "presypaci_hodiny"}, ensure_ascii=False), flush=True)
 (K / "UVNITR.json").write_text(json.dumps(VYS, ensure_ascii=False, indent=1), encoding="utf-8")
-cil = pathlib.Path("/mnt/d/AI revolution/Blecha-modely/kontext_odhad"); cil.mkdir(parents=True, exist_ok=True)
+cil = pathlib.Path("/workspace/models/kontext_odhad"); cil.mkdir(parents=True, exist_ok=True)
 torch.save({"AKT": AKT, "delky": [len(t) for t in T], "rozsekane": [{k: v for k, v in z.items()} for z in ROZ]}, cil / "aktivace_uvnitr.pt")
 print("HOTOVO", flush=True)

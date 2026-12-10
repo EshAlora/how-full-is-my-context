@@ -1,7 +1,7 @@
 #!/bin/bash
 # Odhad kontextu: (1) měření základu + sonda, (2) učení 12B (s23, 1 průchod, FORMAT=jmena, MAXLEN 4096), (3) měření naučeného.
-B="/mnt/a/AI revolution/Blecha"; D="$B/kontext_odhad"; cd "$B" || exit 1
-MOD="/mnt/d/AI revolution/Blecha-modely/modely/google__gemma-4-12B"; JM="kontext-odhad-12b-s23"
+B="/workspace/project"; D="$B/kontext_odhad"; cd "$B" || exit 1
+MOD="/workspace/models/modely/google__gemma-4-12B"; JM="kontext-odhad-12b-s23"
 [ -s "$D/MERENI_zaklad.json" ] || python "$D/k02_mereni.py" zaklad || exit 1
 grep -q "gemma-12b-zaklad" "$D/lokal.jsonl" 2>/dev/null || python "$D/k05_ada_protokol.py" zaklad || exit 1
 if [ ! -s "$B/lora/$JM/adapter_model.safetensors" ]; then

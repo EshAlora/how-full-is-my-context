@@ -16,14 +16,14 @@ import torch
 from peft import PeftModel
 
 os.environ.setdefault("HSA_ENABLE_DXG_DETECTION", "1")
-sys.path.insert(0, "/mnt/a/AI revolution/Blecha/wsl")
-sys.path.insert(0, "/mnt/a/AI revolution/Blecha/jana/introspekce_slovniku")
+sys.path.insert(0, "/workspace/project/wsl")
+sys.path.insert(0, "/workspace/project/word_introspection")
 from spolecne import load
 import i34_prompt as P
 
-MD = "/mnt/a/AI revolution/Blecha/modely/google__gemma-4-E4B-it"
-LORA = pathlib.Path("/mnt/a/AI revolution/Blecha/lora")
-TU = pathlib.Path("/mnt/a/AI revolution/Blecha/jana/introspekce_slovniku")
+MD = "/workspace/project/modely/google__gemma-4-E4B-it"
+LORA = pathlib.Path("/workspace/project/lora")
+TU = pathlib.Path("/workspace/project/word_introspection")
 
 def wilson_ci(k, n, z=1.959963984540054):
     if n == 0: return (0.0, 0.0)

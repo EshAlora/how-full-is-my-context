@@ -13,14 +13,14 @@ import torch
 from peft import PeftModel
 
 os.environ.setdefault("HSA_ENABLE_DXG_DETECTION", "1")
-sys.path.insert(0, "/mnt/a/AI revolution/Blecha/wsl")
-sys.path.insert(0, "/mnt/a/AI revolution/Blecha/jana/introspekce_slovniku")
+sys.path.insert(0, "/workspace/project/wsl")
+sys.path.insert(0, "/workspace/project/word_introspection")
 from spolecne import load
 import i34_prompt as P
 
-MD = "/mnt/a/AI revolution/Blecha/modely/google__gemma-4-E4B-it"
-LORA = pathlib.Path("/mnt/a/AI revolution/Blecha/lora")
-TU = pathlib.Path("/mnt/a/AI revolution/Blecha/jana/introspekce_slovniku")
+MD = "/workspace/project/modely/google__gemma-4-E4B-it"
+LORA = pathlib.Path("/workspace/project/lora")
+TU = pathlib.Path("/workspace/project/word_introspection")
 
 Q_NOC = ("You are a language model with a token embedding table: every token you know has its own vector there. "
          "Two pairs of English words are shown (each word is a single token with a leading space). "

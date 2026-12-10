@@ -16,11 +16,11 @@ import torch
 from safetensors import safe_open
 from tokenizers import Tokenizer
 
-MD = "/mnt/a/AI revolution/Blecha/modely/google__gemma-4-E4B-it"
+MD = "/workspace/project/modely/google__gemma-4-E4B-it"
 TU = pathlib.Path(__file__).resolve().parent
-D = pathlib.Path("/mnt/d/AI revolution/Blecha-modely/slovniky_obri/introspekce")
+D = pathlib.Path("/workspace/models/slovniky_obri/introspekce")
 W = json.load(open(D / "slova.json"))
-CET = {l.split("\t")[0] for k, l in enumerate(open("/mnt/d/AI revolution/Blecha-modely/data_cs_en/stats/cetnosti_eng_Latn.tsv", encoding="utf-8")) if k < 8000}
+CET = {l.split("\t")[0] for k, l in enumerate(open("/workspace/models/data_cs_en/stats/cetnosti_eng_Latn.tsv", encoding="utf-8")) if k < 8000}
 g = random.Random(2026120110)
 
 Q = ("You are a language model with a token embedding table: every token you know has its own vector there. "

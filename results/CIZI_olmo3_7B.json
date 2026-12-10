@@ -1,6 +1,6 @@
 {
  "model": "olmo3_7B",
- "adresar": "/mnt/d/AI revolution/Blecha-modely/modely/allenai__Olmo-3-1025-7B",
+ "adresar": "/workspace/models/modely/allenai__Olmo-3-1025-7B",
  "n": 600,
  "vrstev": 32,
  "konec_textu": {

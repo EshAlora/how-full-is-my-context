@@ -23,8 +23,8 @@ from transformers import (
 )
 from peft import LoraConfig, get_peft_model
 
-GEMMA_DIR = "/mnt/d/AI revolution/Blecha-modely/modely/google__gemma-4-E4B"
-OUT_DIR = pathlib.Path("/mnt/a/AI revolution/Blecha/introspekce_perplexity")
+GEMMA_DIR = "/workspace/models/modely/google__gemma-4-E4B"
+OUT_DIR = pathlib.Path("/workspace/project/introspekce_perplexity")
 TEXTS_FILE = OUT_DIR / "texty_5skupin_750.jsonl"
 RES_FILE = OUT_DIR / "faze2_vysledky.json"
 PRUBEH = OUT_DIR / "PRUBEH_faze2.log"

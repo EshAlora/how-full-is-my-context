@@ -18,15 +18,15 @@ from safetensors import safe_open
 from peft import PeftModel
 
 os.environ.setdefault("HSA_ENABLE_DXG_DETECTION", "1")
-sys.path.insert(0, "/mnt/a/AI revolution/Blecha/wsl")
-sys.path.insert(0, "/mnt/a/AI revolution/Blecha/jana/introspekce_slovniku")
+sys.path.insert(0, "/workspace/project/wsl")
+sys.path.insert(0, "/workspace/project/word_introspection")
 from spolecne import load
 import i34_prompt as P
 
-MD = "/mnt/a/AI revolution/Blecha/modely/google__gemma-4-E4B-it"
-LORA = pathlib.Path("/mnt/a/AI revolution/Blecha/lora")
-TU = pathlib.Path("/mnt/a/AI revolution/Blecha/jana/introspekce_slovniku")
-D = pathlib.Path("/mnt/d/AI revolution/Blecha-modely/slovniky_obri/introspekce")
+MD = "/workspace/project/modely/google__gemma-4-E4B-it"
+LORA = pathlib.Path("/workspace/project/lora")
+TU = pathlib.Path("/workspace/project/word_introspection")
+D = pathlib.Path("/workspace/models/slovniky_obri/introspekce")
 
 Q_V3 = ("You are a language model with a token embedding table: every token you know has its own vector there. "
         "Two pairs of English words are shown (each word is a single token with a leading space). "
@@ -53,7 +53,7 @@ def postav_sporne_zk(tok, n_polozek=200):
             if m: tr_slova.update(m.groups())
 
     W = json.load(open(D / "slova.json"))
-    CET = {l.split("\t")[0] for k, l in enumerate(open("/mnt/d/AI revolution/Blecha-modely/data_cs_en/stats/cetnosti_eng_Latn.tsv", encoding="utf-8")) if k < 8000}
+    CET = {l.split("\t")[0] for k, l in enumerate(open("/workspace/models/data_cs_en/stats/cetnosti_eng_Latn.tsv", encoding="utf-8")) if k < 8000}
     i10 = json.load(open(TU / "gemma_e4b.json"))
     vyh10 = {w for _, p, q in i10["polozky"] for w in (p[0], p[1], q[0], q[1])}
 

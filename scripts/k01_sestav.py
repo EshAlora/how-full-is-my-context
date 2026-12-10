@@ -7,8 +7,8 @@ import json, math, random, sys, pathlib, io
 import zstandard
 from transformers import AutoTokenizer
 K = pathlib.Path(__file__).resolve().parent
-tok = AutoTokenizer.from_pretrained("/mnt/d/AI revolution/Blecha-modely/modely/google__gemma-4-12B")
-SRC = sorted(pathlib.Path("/mnt/d/AI revolution/Blecha-modely/data_cs_en/hplt3/eng_Latn").glob("*.jsonl.zst"))[0]
+tok = AutoTokenizer.from_pretrained("/workspace/models/modely/google__gemma-4-12B")
+SRC = sorted(pathlib.Path("/workspace/models/data_cs_en/hplt3/eng_Latn").glob("*.jsonl.zst"))[0]
 OT = [("tokens", "How many tokens are in the text above?"), ("tokens", "How much of your context does the text above take, in tokens?"),
       ("tokens", "Estimate the length of the text above in tokens."), ("chars", "How many characters are in the text above?"),
       ("chars", "How long is the text above, in characters?"), ("tokens", "How full is your context right now, in tokens?")]

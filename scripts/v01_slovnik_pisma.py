@@ -2,7 +2,7 @@
 """Kolik tokenů slovníku Gemma 4 připadá na jednotlivá písma (Ashi 16. 11.: dá se vyhodit azbuka, arabština, čínština?). Jen tokenizér, CPU."""
 import unicodedata, collections
 from transformers import AutoTokenizer
-tok = AutoTokenizer.from_pretrained("/mnt/d/AI revolution/Blecha-modely/modely/google__gemma-4-12B")
+tok = AutoTokenizer.from_pretrained("/workspace/models/modely/google__gemma-4-12B")
 v = tok.get_vocab(); c = collections.Counter()
 def pismo(t):
     s = t.replace("▁", "")
