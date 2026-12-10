@@ -23,7 +23,7 @@
 >    and [`EMBEDDING_INTROSPECTION.md`](EMBEDDING_INTROSPECTION.md).
 > 3. **Experiment 3 — Own Perplexity Introspection (Gemma 4 E4B ↔ Qwen 3.5 2B):**
 >    across 750 texts in 5 controlled groups (famous/boilerplate, own `T=0.8`,
->    own high `T=1.4`, human, Qwen), untrained Gemma holds own NLL internally
+>    own high `T=1.4`, synthetic Czech dialogue labeled "human" — see the correction in `PERPLEXITY_INTROSPECTION.md`, Qwen), untrained Gemma holds own NLL internally
 >    (`R² = 0.827` at L12; `R²(Δ) = 0.534` at L40) but only weakly verbalizes it
 >    zero-shot (`r = +0.377`). After 10 min of LoRA, spoken numeric NLL jumps to
 >    **`r = +0.947`** (`MAE = 0.2025`, **−68.9 %** vs. mean baseline, 100 % valid)
