@@ -27,7 +27,7 @@
 >    (`R² = 0.827` at L12; `R²(Δ) = 0.534` at L40) but only weakly verbalizes it
 >    zero-shot (`r = +0.377`). After 10 min of LoRA, spoken numeric NLL jumps to
 >    **`r = +0.947`** (`MAE = 0.2025`, **−68.9 %** vs. mean baseline, 100 % valid)
->    with a clean **symmetric 2×2 double dissociation** on 100 unseen disagreement
+>    with an exploratory 2×2 comparison (one seed; see the caveat below) on 100 unseen disagreement
 >    pairs: **Gemma** `91.0 %` (own) vs. `84.0 %` (Qwen), **Qwen** `86.5 %` (own)
 >    vs. `78.0 %` (Gemma) — smaller 2B Qwen beats 2× larger 4B Gemma on Qwen's
 >    own NLL (`86.5 %` vs. `84.0 %`).
@@ -194,6 +194,13 @@ scripts, 750-text 5-group benchmark, and JSONs in `perplexity_introspection/`.
     both show a symmetric **+7.0 to +8.5 pp** privileged-access advantage on
     their own NLL — with smaller 2B Qwen beating 2× larger 4B Gemma on Qwen's
     own perplexity (`86.5 %` vs. `84.0 %`).
+  - **Caveat (Dec 10, 2026):** the comparison above runs across targets of
+    different predictability. Comparing two predictors on the *same* target
+    (the design of Binder et al. 2025 and Song et al. 2025): on Gemma's NLL,
+    Gemma `91.0 %` vs. Qwen `78.0 %` (+13.0 pp, but Gemma is about twice as
+    large); on Qwen's NLL, Qwen `86.5 %` vs. Gemma `84.0 %` (+2.5 pp on 100
+    pairs, within noise). One seed. This is exploratory and not yet evidence of
+    privileged access.
 
 ## Experiment 4: Calibrated Softmax Control (Gemma 4 E4B)
 
